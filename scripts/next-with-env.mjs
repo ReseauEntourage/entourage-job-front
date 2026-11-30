@@ -7,8 +7,10 @@ import { createRequire } from 'node:module';
 
 try {
   process.loadEnvFile('.env');
-} catch {
-  // No .env (e.g. CI): keep the current environment.
+} catch (error) {
+  // No .env (e.g. CI): keep the current environment. Any other failure (unreadable or
+  // malformed file) must surface instead of silently starting with a wrong configuration.
+  if (error.code !== 'ENOENT') throw error;
 }
 
 const nextBin = createRequire(import.meta.url).resolve('next/dist/bin/next');
