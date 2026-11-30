@@ -28,6 +28,10 @@ Report at most five Nits per review.
 
 - No raw HTML elements in business code: use the components of
   `src/components/ui/`
+- A new component that can be generic and reusable (no domain logic) is created
+  as a primitive in `src/components/ui/`, not as a business component in
+  `src/components/`; a variant of an existing primitive is a prop on it, not a
+  fork. Report it as a Nit
 - Styled-components live in a sibling `ComponentName.styles.ts`, never inline
   in a `.tsx`; no hard-coded hex values (use `src/constants/styles`)
 - A single `createApi` instance (`src/store/api/api.slice.ts`); domains use
