@@ -3,15 +3,13 @@
 // --env-file flag cannot be used: next re-spawns workers with it in NODE_OPTIONS, which Node rejects.
 // Variables already set in the environment win over .env.
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
-try {
-  process.loadEnvFile('.env');
-} catch (error) {
-  // No .env (e.g. CI): keep the current environment. Any other failure (unreadable or
-  // malformed file) must surface instead of silently starting with a wrong configuration.
-  if (error.code !== 'ENOENT') throw error;
-}
+// No .env (e.g. CI): keep the current environment. A .env that exists but cannot be read must
+// fail loudly instead of silently starting with a wrong configuration. We test for existence
+// first because loadEnvFile reports ENOENT for any failure to open the file, even EACCES.
+if (existsSync('.env')) process.loadEnvFile('.env');
 
 const nextBin = createRequire(import.meta.url).resolve('next/dist/bin/next');
 const child = spawn(process.execPath, [nextBin, ...process.argv.slice(2)], {
