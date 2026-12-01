@@ -21,11 +21,10 @@ export const useIsAtBottom = (
   }, [setOffset, isAtBottom, prevIsAtBottom]);
 
   // In v4 `currPos.y` is the positive scroll offset (it was negated in v2).
+  // The state must be derived from the position alone: v4 always hands the
+  // latest state to the callback, so depending on `isAtBottom` would make it
+  // flip on every scroll event while staying at the bottom.
   useWindowScrollPosition(({ currPos }) => {
-    if (!isAtBottom && currPos.y >= document.body.offsetHeight - windowHeight) {
-      setIsAtBottom(true);
-    } else {
-      setIsAtBottom(false);
-    }
+    setIsAtBottom(currPos.y >= document.body.offsetHeight - windowHeight);
   });
 };

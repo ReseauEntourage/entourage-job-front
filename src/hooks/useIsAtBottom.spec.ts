@@ -46,6 +46,16 @@ describe('useIsAtBottom', () => {
     expect(setOffset).toHaveBeenCalledTimes(2);
   });
 
+  it('does not re-trigger on repeated scroll events at the bottom', () => {
+    const setOffset = jest.fn();
+    renderHook(() => useIsAtBottom(setOffset));
+
+    scrollTo(1500);
+    scrollTo(1500);
+    scrollTo(1500);
+    expect(setOffset).toHaveBeenCalledTimes(1);
+  });
+
   it('works without a setOffset callback', () => {
     renderHook(() => useIsAtBottom());
     expect(() => scrollTo(1500)).not.toThrow();
