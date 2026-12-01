@@ -107,11 +107,9 @@ const EntourageApp = (props: AppProps) => {
       version: process.env.NEXT_PUBLIC_RELEASE_VERSION,
       sessionSampleRate: 100,
       sessionReplaySampleRate: 0,
-      trackBfcacheViews: true,
       trackUserInteractions: false,
       trackResources: false,
       trackLongTasks: true,
-      trackEarlyRequests: true,
       trackAnonymousUser: true,
       defaultPrivacyLevel: 'mask',
     });
