@@ -56,6 +56,26 @@ describe('useIsAtBottom', () => {
     expect(setOffset).toHaveBeenCalledTimes(1);
   });
 
+  it('ignores the initial call made at the top of a short page', () => {
+    const setOffset = jest.fn();
+    Object.defineProperty(document.body, 'offsetHeight', {
+      configurable: true,
+      value: 500,
+    });
+    renderHook(() => useIsAtBottom(setOffset));
+
+    scrollTo(0);
+    expect(setOffset).not.toHaveBeenCalled();
+
+    // The page grows once the data is loaded, then the user scrolls down.
+    Object.defineProperty(document.body, 'offsetHeight', {
+      configurable: true,
+      value: 5000,
+    });
+    scrollTo(4200);
+    expect(setOffset).toHaveBeenCalledTimes(1);
+  });
+
   it('works without a setOffset callback', () => {
     renderHook(() => useIsAtBottom());
     expect(() => scrollTo(1500)).not.toThrow();

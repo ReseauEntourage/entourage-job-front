@@ -24,7 +24,14 @@ export const useIsAtBottom = (
   // The state must be derived from the position alone: v4 always hands the
   // latest state to the callback, so depending on `isAtBottom` would make it
   // flip on every scroll event while staying at the bottom.
+  //
+  // v4 also calls the callback once on mount with `y = 0`. On a page that is
+  // still short (loading skeleton) that would read as "at the bottom" and leave
+  // the state stuck on `true`, so later scrolls to the bottom would never be a
+  // false -> true transition. Being at the bottom requires an actual scroll.
   useWindowScrollPosition(({ currPos }) => {
-    setIsAtBottom(currPos.y >= document.body.offsetHeight - windowHeight);
+    setIsAtBottom(
+      currPos.y > 0 && currPos.y >= document.body.offsetHeight - windowHeight
+    );
   });
 };
