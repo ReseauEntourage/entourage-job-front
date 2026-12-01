@@ -95,7 +95,7 @@ describe('Carousel', () => {
       fireEvent.click(screen.getByTestId('carousel-previous'));
       fireEvent.click(screen.getByTestId('carousel-next'));
       expect(gaEvent).toHaveBeenCalledTimes(2);
-      expect(gaEvent).toHaveBeenCalledWith(tag);
+      expect(gaEvent).toHaveBeenCalledWith(tag as never);
     });
   });
 });

@@ -18,8 +18,8 @@ const mockChannel = {
   unbind_all: jest.fn(),
 };
 const mockPusher = {
-  subscribe: jest.fn(() => mockChannel),
-  unsubscribe: jest.fn(),
+  subscribe: jest.fn<typeof mockChannel, [string]>(() => mockChannel),
+  unsubscribe: jest.fn<void, [string]>(),
   connection: {
     state: 'connected',
     bind: jest.fn((event: string, callback: Callback) => {

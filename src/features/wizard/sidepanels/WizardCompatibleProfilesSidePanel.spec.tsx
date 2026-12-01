@@ -116,7 +116,7 @@ describe('WizardCompatibleProfilesSidePanel', () => {
         role: 'Candidat',
         nudgeIds: ['n1'],
         businessSectorIds: [],
-      });
+      } as never);
       expect(
         screen.getAllByTestId('profile-card').map((n) => n.textContent)
       ).toEqual(['a-nudges', 'b-nudges']);

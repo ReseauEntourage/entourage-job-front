@@ -87,7 +87,7 @@ describe('NewsletterPartial', () => {
       email: 'jane@acme.fr',
       zone: null,
       status: null,
-    });
+    } as never);
   });
 
   it('notifies an error and keeps the email when the subscription fails', async () => {
