@@ -442,7 +442,7 @@ describe('help groups write api', () => {
       expect(mockedApi.getHelpGroupMembers).toHaveBeenNthCalledWith(
         2,
         'refaire-un-cv',
-        { page: 2, limit: 20, search: 'Ami', role: 'Coach' }
+        { page: 2, limit: 20, search: 'Ami', role: 'Coach' } as never
       );
     });
 

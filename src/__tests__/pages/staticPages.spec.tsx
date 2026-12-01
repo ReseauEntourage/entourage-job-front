@@ -193,7 +193,9 @@ describe('contact page', () => {
         }),
       ])
     );
-    expect(Api.postContactContactUs).toHaveBeenCalledWith({ email: 'a@b.c' });
+    expect(Api.postContactContactUs).toHaveBeenCalledWith({
+      email: 'a@b.c',
+    } as never);
   });
 
   it('notifies an error when the API call fails', async () => {

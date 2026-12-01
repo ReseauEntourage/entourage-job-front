@@ -220,7 +220,7 @@ describe('useStepCvRecap', () => {
           { name: 'Foot', order: 0 },
           { name: 'Échecs', order: 1 },
         ],
-      });
+      } as never);
     });
 
     it('blocks the wizard and shows an error when saving fails', async () => {

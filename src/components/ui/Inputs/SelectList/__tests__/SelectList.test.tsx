@@ -88,7 +88,10 @@ describe('SelectList', () => {
 
 describe('SelectListAsync', () => {
   it('loads its options once and renders them', () => {
-    const loadOptions = jest.fn((cb) => cb(options));
+    const loadOptions = jest.fn<
+      unknown,
+      [(o: typeof options) => unknown, string?]
+    >((cb) => cb(options));
     render(
       <SelectListAsync
         id="list"
