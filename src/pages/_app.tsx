@@ -112,6 +112,9 @@ const EntourageApp = (props: AppProps) => {
       trackLongTasks: true,
       trackAnonymousUser: true,
       defaultPrivacyLevel: 'mask',
+      // No data is collected until consent is explicitly granted
+      // (call datadogRum.setTrackingConsent('granted') after user opt-in)
+      trackingConsent: 'not-granted',
     });
   }, []);
 
