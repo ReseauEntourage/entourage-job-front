@@ -98,7 +98,7 @@ describe("En tant que - Visiteur, je m'authentifie", () => {
       cy.visit('/login');
       cy.wait(500);
       cy.contains('Mot de passe oublié ?').click({ force: true });
-      cy.get('.ReactModalPortal').should('be.visible');
+      cy.get('.ReactModalPortal div').first().should('be.visible');
     });
 
     it('Je reçois un message de confirmation après avoir renseigné mon email', () => {
