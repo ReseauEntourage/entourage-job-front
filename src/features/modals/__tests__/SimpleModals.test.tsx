@@ -276,7 +276,7 @@ describe('CompanyContactModal', () => {
     await submitForm();
     expect(mockedApi.postContactCompany).toHaveBeenCalledWith({
       email: 'a@b.fr',
-    });
+    } as never);
     expect(gaEvent).toHaveBeenCalledTimes(1);
     expect(fbEvent).toHaveBeenCalledTimes(1);
     expect(linkEvent).toHaveBeenCalledTimes(1);
