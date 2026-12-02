@@ -14,8 +14,8 @@ import { useProfileGeneration } from './useProfileGeneration';
 
 const mockChannel = { bind: jest.fn(), unbind: jest.fn() };
 const mockPusher = {
-  subscribe: jest.fn(() => mockChannel),
-  unsubscribe: jest.fn(),
+  subscribe: jest.fn<typeof mockChannel, [string]>(() => mockChannel),
+  unsubscribe: jest.fn<void, [string]>(),
 };
 jest.mock('@/src/constants', () => ({
   ...jest.requireActual('@/src/constants'),

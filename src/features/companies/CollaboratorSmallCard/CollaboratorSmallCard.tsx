@@ -23,6 +23,7 @@ export const CollaboratorSmallCard = ({
 }: CollaboratorSmallCardProps) => {
   const openProfile = useCallback(() => {
     if (user) {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intentional full page load
       window.location.href = `/backoffice/profile/${user.id}`;
     }
   }, [user]);

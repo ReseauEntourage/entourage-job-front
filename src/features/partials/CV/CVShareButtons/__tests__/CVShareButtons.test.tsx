@@ -114,7 +114,7 @@ describe('CVShareButtons', () => {
     it(`tracks the ${network} share and opens the newsletter modal when its window closes`, () => {
       render(<CVShareButtons publicCV={publicCV} />);
       fireEvent.blur(screen.getByTestId(network as string));
-      expect(gaEvent).toHaveBeenCalledWith(tag);
+      expect(gaEvent).toHaveBeenCalledWith(tag as never);
       expect(fbEvent).toHaveBeenCalledWith(FB_TAGS.SHARE_CV_SEND);
       expect(openModal).toHaveBeenCalledTimes(1);
     });

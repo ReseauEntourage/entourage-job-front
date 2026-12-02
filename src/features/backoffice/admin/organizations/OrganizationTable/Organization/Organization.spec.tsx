@@ -168,7 +168,9 @@ describe('EditOrganizationModal', () => {
 
     await mockApiCall({ name: 'X' });
 
-    expect(Api.putOrganization).toHaveBeenCalledWith('o1', { name: 'X' });
+    expect(Api.putOrganization).toHaveBeenCalledWith('o1', {
+      name: 'X',
+    } as never);
   });
 
   it('refreshes the organizations after a successful submission', async () => {

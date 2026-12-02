@@ -331,7 +331,7 @@ describe('registration wizard steps', () => {
         role: 'Candidat',
         nudgeIds: ['n1'],
         businessSectorIds: ['b1'],
-      });
+      } as never);
       renderContent(result.current.step.content);
       expect(mockFormProps.current).toMatchObject({
         profiles: [{ id: 'p1' }],

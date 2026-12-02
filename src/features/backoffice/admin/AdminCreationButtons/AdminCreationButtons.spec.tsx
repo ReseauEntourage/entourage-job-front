@@ -75,7 +75,7 @@ describe('AdminCreationButtons', () => {
       'Ajouter un nouveau membre'
     );
     await memberApiCall({ firstName: 'A' });
-    expect(Api.postUser).toHaveBeenCalledWith({ firstName: 'A' });
+    expect(Api.postUser).toHaveBeenCalledWith({ firstName: 'A' } as never);
     modal.unmount();
   });
 
@@ -129,7 +129,9 @@ describe('AdminCreationButtons', () => {
       'Création de structure partenaire'
     );
     await organizationApiCall({ name: 'Asso' });
-    expect(Api.postOrganization).toHaveBeenCalledWith({ name: 'Asso' });
+    expect(Api.postOrganization).toHaveBeenCalledWith({
+      name: 'Asso',
+    } as never);
 
     fireEvent.click(screen.getByText('submit'));
     expect(mockOrganizationSubmit).toHaveBeenCalledWith({ f: 1 }, 'close');

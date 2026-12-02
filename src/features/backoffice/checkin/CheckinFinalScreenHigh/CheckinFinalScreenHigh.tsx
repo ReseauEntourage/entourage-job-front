@@ -93,10 +93,12 @@ export const CheckinFinalScreenHigh = ({
   const [sendNote, { isLoading }] = useSendCheckinNoteMutation();
 
   const redirectToConversation = () => {
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intentional full page load
     window.location.href = `/backoffice/messaging?conversationId=${conversationId}`;
   };
 
   const redirectToNetwork = () => {
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- intentional full page load
     window.location.href = '/backoffice/annuaire';
   };
 

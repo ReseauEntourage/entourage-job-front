@@ -104,7 +104,7 @@ describe('refering api', () => {
           },
         ],
         nudges: [{ id: 'nudge-1' }],
-      });
+      } as never);
       expect(result).not.toHaveProperty('error');
     });
 
