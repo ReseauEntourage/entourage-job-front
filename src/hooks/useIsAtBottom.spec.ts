@@ -76,6 +76,15 @@ describe('useIsAtBottom', () => {
     expect(setOffset).toHaveBeenCalledTimes(1);
   });
 
+  it('treats a position a few pixels above the bottom as the bottom', () => {
+    const setOffset = jest.fn();
+    renderHook(() => useIsAtBottom(setOffset));
+
+    // Exact bottom is 2000 - 800 = 1200: fractional scrollY can stop at 1199.4.
+    scrollTo(1199.4);
+    expect(setOffset).toHaveBeenCalledTimes(1);
+  });
+
   it('works without a setOffset callback', () => {
     renderHook(() => useIsAtBottom());
     expect(() => scrollTo(1500)).not.toThrow();

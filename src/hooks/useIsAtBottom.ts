@@ -3,6 +3,10 @@ import { useWindowHeight } from '@react-hook/window-size';
 import { useEffect, useState } from 'react';
 import { usePrevious } from '@/src/hooks/utils';
 
+// Browsers with a fractional device pixel ratio (zoom, HiDPI) can cap `scrollY`
+// up to a pixel below the exact bottom, so a strict comparison would never match.
+const BOTTOM_TOLERANCE_PX = 5;
+
 export const useIsAtBottom = (
   setOffset?: (offset: ((prevOffset: number) => number) | number) => void
 ) => {
@@ -31,7 +35,9 @@ export const useIsAtBottom = (
   // false -> true transition. Being at the bottom requires an actual scroll.
   useWindowScrollPosition(({ currPos }) => {
     setIsAtBottom(
-      currPos.y > 0 && currPos.y >= document.body.offsetHeight - windowHeight
+      currPos.y > 0 &&
+        currPos.y >=
+          document.body.offsetHeight - windowHeight - BOTTOM_TOLERANCE_PX
     );
   });
 };
