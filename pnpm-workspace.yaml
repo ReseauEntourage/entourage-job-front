@@ -3,6 +3,7 @@ allowBuilds:
   '@datadog/native-iast-taint-tracking': true
   '@datadog/native-metrics': true
   '@datadog/pprof': true
+  '@parcel/watcher': true
   cypress: true
   dd-trace: true
   esbuild: true

@@ -40,7 +40,6 @@ module.exports = defineConfig({
   screenshotOnRunFailure: false,
   retries: 1,
   expose: { device },
-  allowCypressEnv: false,
   e2e: {
     baseUrl: `${process.env.NEXT_PUBLIC_SERVER_URL}`,
     specPattern: 'cypress/pr-screenshots/**/*.shot.ts',
