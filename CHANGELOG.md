@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.30.1](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.30.0...v2.30.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @datadog/browser-rum to v7 ([cccf45d](https://github.com/ReseauEntourage/entourage-job-front/commit/cccf45d1979d344f42b5b8ad055b624b45371801))
+* **deps:** update dependency @n8tb1t/use-scroll-position to v4 ([cccf45d](https://github.com/ReseauEntourage/entourage-job-front/commit/cccf45d1979d344f42b5b8ad055b624b45371801))
+* **deps:** update dependency expect to v30 ([cccf45d](https://github.com/ReseauEntourage/entourage-job-front/commit/cccf45d1979d344f42b5b8ad055b624b45371801))
+* **hooks:** derive useIsAtBottom state from scroll position only ([cccf45d](https://github.com/ReseauEntourage/entourage-job-front/commit/cccf45d1979d344f42b5b8ad055b624b45371801))
+* **rgpd:** do not collect Datadog RUM data until consent is granted ([cccf45d](https://github.com/ReseauEntourage/entourage-job-front/commit/cccf45d1979d344f42b5b8ad055b624b45371801))
+
 ## [2.30.0](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.29.5...v2.30.0) (2026-11-27)
 
 
