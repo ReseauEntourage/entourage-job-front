@@ -87,19 +87,6 @@ export const StyledSupportCampaignTitleFirstLine = styled.span`
   }
 `;
 
-export const StyledSupportCampaignTitleSparks = styled.span`
-  position: absolute;
-  top: -0.55em;
-  right: -1.15em;
-  width: 1em;
-  height: 0.9em;
-
-  svg {
-    width: 100%;
-    height: 100%;
-  }
-`;
-
 export const StyledSupportCampaignTitleSecondLine = styled.span`
   margin-top: -0.22em;
   margin-left: 1.3em;
@@ -152,8 +139,10 @@ export const StyledSupportCampaignSectionHeader = styled.div`
 
 export const StyledSupportCampaignStep = styled.div`
   display: flex;
+  flex: 1 1 320px;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 `;
 
 export const StyledSupportCampaignStepTitle = styled.h2`
@@ -202,6 +191,9 @@ export const StyledSupportCampaignCount = styled.strong`
 `;
 
 export const StyledSupportCampaignPillButton = styled.button`
+  /* Always on the right, as in the mockup, even when the header wraps */
+  flex: none;
+  margin-left: auto;
   min-height: ${MIN_TOUCH_SIZE}px;
   padding: 12px 26px;
   border: none;

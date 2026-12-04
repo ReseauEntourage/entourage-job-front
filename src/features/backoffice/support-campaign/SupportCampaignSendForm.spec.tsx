@@ -97,11 +97,13 @@ describe('SupportCampaignSendForm', () => {
     });
   });
 
-  it('says when the candidates are not from the coach region', () => {
+  it('does not name the region when the candidates come from other zones', () => {
     setup({ isOtherZones: true });
     expect(
-      screen.getByText(/Voici des personnes d'autres régions/)
+      screen.getByText(/Des candidats de votre région/)
     ).toBeInTheDocument();
+    expect(screen.queryByText(/Lyon/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/d'autres régions/)).not.toBeInTheDocument();
   });
 
   it('keeps the input and offers to retry after a failed send', () => {

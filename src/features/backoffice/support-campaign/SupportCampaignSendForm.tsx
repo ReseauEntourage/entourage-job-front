@@ -29,6 +29,7 @@ import {
 
 export interface SupportCampaignSendFormProps {
   candidates: PublicProfile[];
+  /** Candidates from other zones: the region name is then not shown */
   isOtherZones: boolean;
   /** Name of the coach's region, when known */
   zoneLabel: string | null;
@@ -91,11 +92,9 @@ export function SupportCampaignSendForm({
             </StyledSupportCampaignStepTitle>
             <StyledSupportCampaignStepText className={deviceClass}>
               <LucidIcon name="MapPin" size={13} color={COLORS.black} />
-              {isOtherZones
-                ? "Il n'y a pas de candidat disponible dans votre région pour le moment. Voici des personnes d'autres régions qui seraient heureuses de recevoir votre message."
-                : `Des candidats de votre région${
-                    zoneLabel ? `, ${zoneLabel}` : ''
-                  }`}{' '}
+              {`Des candidats de votre région${
+                zoneLabel && !isOtherZones ? `, ${zoneLabel}` : ''
+              }`}{' '}
               ·
               <StyledSupportCampaignCount>
                 {getSelectionCountLabel(selectedIds.length, candidates.length)}
