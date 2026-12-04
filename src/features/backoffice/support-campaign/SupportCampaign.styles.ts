@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { styled } from 'styled-components';
-import { COLORS } from '@/src/constants/styles';
+import { BREAKPOINTS, COLORS, HEIGHTS } from '@/src/constants/styles';
 
 // Touch area of the buttons
 const MIN_TOUCH_SIZE = 44;
@@ -9,13 +9,19 @@ const MIN_TOUCH_SIZE = 44;
 export const StyledSupportCampaignBackground = styled.div`
   position: relative;
   overflow: hidden;
-  min-height: 100%;
+  box-sizing: border-box;
+  /* Whole height under the header, like the other back-office pages */
+  min-height: calc(100vh - ${HEIGHTS.HEADER}px);
   padding: 40px 48px 64px;
   background: ${COLORS.blueShade1} url('/static/img/wave-pattern-blue-pro.png')
     center top / cover no-repeat;
 
   &.mobile {
     padding: 24px 16px 48px;
+  }
+
+  @media (max-width: ${BREAKPOINTS.desktop}px) {
+    min-height: calc(100vh - ${HEIGHTS.HEADER_MOBILE}px);
   }
 `;
 
