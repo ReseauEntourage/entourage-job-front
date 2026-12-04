@@ -18,7 +18,7 @@ const setup = (status: string | undefined) => {
 };
 
 describe('DashboardSupportCampaignBanner', () => {
-  [undefined, 'inactive', 'not_targeted', 'sent'].forEach((status) => {
+  [undefined, 'inactive', 'sent'].forEach((status) => {
     it(`renders nothing when the campaign is ${status ?? 'unknown'}`, () => {
       const { container } = setup(status);
       expect(container).toBeEmptyDOMElement();

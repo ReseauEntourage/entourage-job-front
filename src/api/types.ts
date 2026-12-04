@@ -310,8 +310,7 @@ export type DonationBlock = {
   visible: boolean;
 };
 
-export type SupportCampaignStatus =
-  'inactive' | 'not_targeted' | 'available' | 'sent';
+export type SupportCampaignStatus = 'inactive' | 'available' | 'sent';
 
 export type SupportCampaignRecipient = {
   candidateId: string;

@@ -19,8 +19,8 @@ import { SupportCampaignSendForm } from './SupportCampaignSendForm';
 
 /**
  * Send page of the year-end support message. What it shows is decided by the
- * API: the form for a targeted coach, the confirmation once sent, and a
- * redirection to the dashboard otherwise.
+ * API: the form for a coach who has not sent yet, the confirmation once sent,
+ * and a redirection to the dashboard outside the campaign.
  */
 export function SupportCampaign() {
   const router = useRouter();
@@ -30,8 +30,7 @@ export function SupportCampaign() {
     useSendSupportCampaignMutation();
   const [hasFailed, setHasFailed] = useState(false);
 
-  const shouldLeave =
-    isError || data?.status === 'inactive' || data?.status === 'not_targeted';
+  const shouldLeave = isError || data?.status === 'inactive';
 
   useEffect(() => {
     if (shouldLeave) {

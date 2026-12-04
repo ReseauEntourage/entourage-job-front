@@ -53,7 +53,7 @@ describe('SupportCampaign', () => {
     jest.clearAllMocks();
   });
 
-  ['inactive', 'not_targeted'].forEach((status) => {
+  ['inactive'].forEach((status) => {
     it(`sends the ${status} coach back to the dashboard`, async () => {
       setup({ status: status as SupportCampaignData['status'] });
       await waitFor(() =>
