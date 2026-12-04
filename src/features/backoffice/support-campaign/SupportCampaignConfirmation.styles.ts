@@ -134,19 +134,6 @@ export const StyledConfirmationRecipients = styled.ul`
   }
 `;
 
-export const StyledConfirmationAvatar = styled.span<{ $color: string }>`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background-color: ${({ $color }) => $color};
-  color: ${COLORS.white};
-  font-size: 18px;
-  font-weight: 900;
-`;
-
 export const StyledConfirmationActions = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -172,7 +159,7 @@ const confirmationLinkBase = `
 export const StyledConfirmationPrimaryLink = styled(Link)`
   ${confirmationLinkBase}
   padding: 15px 34px;
-  background-color: ${COLORS.orangeSocial};
+  background-color: ${COLORS.primaryBlue};
   color: ${COLORS.white};
   font-size: 16px;
 `;

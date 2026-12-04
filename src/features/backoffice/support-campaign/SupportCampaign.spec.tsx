@@ -69,7 +69,12 @@ describe('SupportCampaign', () => {
     setup({
       status: 'sent',
       recipients: [
-        { candidateId: 'a', conversationId: 'c', firstName: 'Joseph' },
+        {
+          candidateId: 'a',
+          conversationId: 'c',
+          firstName: 'Joseph',
+          hasPicture: false,
+        },
       ],
     });
     expect(

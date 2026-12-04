@@ -82,8 +82,9 @@ export const StyledSupportCampaignTitleFirstLine = styled.span`
   color: ${COLORS.primaryBlue};
   transform: rotate(-2deg);
 
+  /* On a white card: a blue outline keeps the pill visible */
   &.muted {
-    background-color: ${COLORS.sectionMuted};
+    border: 2px solid ${COLORS.primaryBlue};
   }
 `;
 

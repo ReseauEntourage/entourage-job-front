@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { SupportCampaignRecipient } from '@/src/api/types';
 import { LucidIcon } from '@/src/components/ui';
+import { ImgUserProfile } from '@/src/components/ui/Images/ImgProfile';
 import { COLORS } from '@/src/constants/styles';
 import { useIsDesktop } from '@/src/hooks/utils';
 import { DASHBOARD_PATH, MESSAGING_PATH } from './SupportCampaign.constants';
@@ -8,7 +9,6 @@ import {
   StyledConfetti,
   StyledConfettiLayer,
   StyledConfirmationActions,
-  StyledConfirmationAvatar,
   StyledConfirmationCard,
   StyledConfirmationContainer,
   StyledConfirmationIcon,
@@ -48,13 +48,6 @@ const buildConfetti = () => {
     delay: `${(random() * 2).toFixed(2)}s`,
   }));
 };
-
-const AVATAR_COLORS = [
-  COLORS.extraLightBrown,
-  COLORS.blueShade1,
-  COLORS.lightOrange,
-  COLORS.primaryBlue,
-];
 
 export interface SupportCampaignConfirmationProps {
   coachFirstName: string;
@@ -120,15 +113,14 @@ export function SupportCampaignConfirmation({
           messagerie.
         </StyledConfirmationText>
         <StyledConfirmationRecipients aria-label="Candidats qui ont reçu votre message">
-          {recipients.map(({ candidateId, firstName }, index) => (
+          {recipients.map(({ candidateId, firstName, hasPicture }) => (
             <li key={candidateId}>
-              <StyledConfirmationAvatar
-                aria-hidden="true"
-                $color={AVATAR_COLORS[index % AVATAR_COLORS.length]}
-              >
-                {firstName.charAt(0).toUpperCase()}
-              </StyledConfirmationAvatar>
-              {firstName}
+              <ImgUserProfile
+                user={{ id: candidateId, firstName }}
+                hasPicture={hasPicture}
+                size={56}
+              />
+              <span>{firstName}</span>
             </li>
           ))}
         </StyledConfirmationRecipients>

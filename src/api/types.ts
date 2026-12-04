@@ -316,6 +316,7 @@ export type SupportCampaignRecipient = {
   candidateId: string;
   conversationId: string;
   firstName: string;
+  hasPicture: boolean;
 };
 
 /** Year-end support campaign of the coaches, as decided by the API. */
