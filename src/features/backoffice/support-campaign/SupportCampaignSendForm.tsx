@@ -29,7 +29,7 @@ import {
 
 export interface SupportCampaignSendFormProps {
   candidates: PublicProfile[];
-  /** Candidates from other zones: the region name is then not shown */
+  /** Candidates from other zones: the region is then not mentioned */
   isOtherZones: boolean;
   /** Name of the coach's region, when known */
   zoneLabel: string | null;
@@ -91,11 +91,16 @@ export function SupportCampaignSendForm({
               Choisissez à qui écrire
             </StyledSupportCampaignStepTitle>
             <StyledSupportCampaignStepText className={deviceClass}>
-              <LucidIcon name="MapPin" size={13} color={COLORS.black} />
-              {`Des candidats de votre région${
-                zoneLabel && !isOtherZones ? `, ${zoneLabel}` : ''
-              }`}{' '}
-              ·
+              {/* Only when every candidate is from the coach's region */}
+              {!isOtherZones && (
+                <>
+                  <LucidIcon name="MapPin" size={13} color={COLORS.black} />
+                  {`Des candidats de votre région${
+                    zoneLabel ? `, ${zoneLabel}` : ''
+                  }`}{' '}
+                  ·
+                </>
+              )}
               <StyledSupportCampaignCount>
                 {getSelectionCountLabel(selectedIds.length, candidates.length)}
               </StyledSupportCampaignCount>

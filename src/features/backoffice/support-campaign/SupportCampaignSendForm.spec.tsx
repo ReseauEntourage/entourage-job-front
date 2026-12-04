@@ -97,10 +97,13 @@ describe('SupportCampaignSendForm', () => {
     });
   });
 
-  it('does not name the region when the candidates come from other zones', () => {
+  it('does not mention the region when the candidates come from other zones', () => {
     setup({ isOtherZones: true });
     expect(
-      screen.getByText(/Des candidats de votre région/)
+      screen.queryByText(/Des candidats de votre région/)
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText('aucune personne sélectionnée')
     ).toBeInTheDocument();
     expect(screen.queryByText(/Lyon/)).not.toBeInTheDocument();
     expect(screen.queryByText(/d'autres régions/)).not.toBeInTheDocument();
