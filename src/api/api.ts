@@ -44,6 +44,7 @@ import {
   DonationBlock,
   SupportCampaign,
   SupportCampaignSendDto,
+  SupportCampaignState,
   SupportCampaignSendResult,
   WhatsappZone,
   PublicAchievement,
@@ -1024,6 +1025,10 @@ export class APIHandler {
 
   getSupportCampaign(): Promise<AxiosResponse<SupportCampaign>> {
     return this.get(`/support-campaign`);
+  }
+
+  getSupportCampaignStatus(): Promise<AxiosResponse<SupportCampaignState>> {
+    return this.get(`/support-campaign/status`);
   }
 
   postSupportCampaignSend(

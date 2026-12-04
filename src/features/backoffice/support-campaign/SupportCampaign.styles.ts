@@ -117,10 +117,10 @@ export const StyledSupportCampaignLead = styled.p`
   color: ${COLORS.black};
   font-size: 16px;
   line-height: 1.7;
+`;
 
-  strong {
-    font-weight: 700;
-  }
+export const StyledSupportCampaignLeadEmphasis = styled.strong`
+  font-weight: 700;
 `;
 
 export const StyledSupportCampaignSection = styled.section`
@@ -218,13 +218,10 @@ export const StyledSupportCampaignPillButton = styled.button`
   }
 `;
 
-export const StyledSupportCampaignGrid = styled.ul`
+export const StyledSupportCampaignGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 `;
 
 export const StyledSupportCampaignEditableBadge = styled.span`
@@ -266,10 +263,6 @@ export const StyledSupportCampaignError = styled.div`
   color: ${COLORS.black};
   font-size: 14px;
   line-height: 1.6;
-
-  p {
-    margin: 0;
-  }
 `;
 
 export const StyledSupportCampaignFooter = styled.div`

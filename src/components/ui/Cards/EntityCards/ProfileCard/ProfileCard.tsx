@@ -146,10 +146,18 @@ export function ProfileCard({
           <LegacyImg src="/static/img/gradient.png" alt="" cover />
         </StyledProfileCardPicture>
         {selection && (
-          // The whole card is the checkbox: this box only shows its state
+          // The accessible control of the selection: a real checkbox button
           <StyledProfileCardSelection
-            aria-hidden="true"
+            type="button"
+            role="checkbox"
+            aria-checked={selection.selected}
+            aria-label={`Sélectionner ${firstName} ${lastName.charAt(0)}.`}
             $selected={selection.selected}
+            onClick={(event) => {
+              // The card itself also toggles on click: do not toggle twice
+              event.stopPropagation();
+              selection.onToggle();
+            }}
           >
             {selection.selected && (
               <LucidIcon
@@ -300,7 +308,6 @@ export function ProfileCard({
       <SelectableEntityCard
         selected={selection.selected}
         onToggle={selection.onToggle}
-        ariaLabel={`Sélectionner ${firstName} ${lastName.charAt(0)}.`}
       >
         {content}
       </SelectableEntityCard>

@@ -106,11 +106,11 @@ export const StyledConfirmationText = styled.p`
   color: ${COLORS.black};
   font-size: 16px;
   line-height: 1.7;
+`;
 
-  strong {
-    color: ${COLORS.primaryBlue};
-    font-weight: 700;
-  }
+export const StyledConfirmationCount = styled.strong`
+  color: ${COLORS.primaryBlue};
+  font-weight: 700;
 `;
 
 export const StyledConfirmationRecipients = styled.ul`
@@ -121,17 +121,14 @@ export const StyledConfirmationRecipients = styled.ul`
   margin: 4px 0 0;
   padding: 0;
   list-style: none;
+`;
 
-  li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    width: 72px;
-    color: ${COLORS.primaryBlue};
-    font-size: 13px;
-    font-weight: 700;
-  }
+export const StyledConfirmationRecipient = styled.li`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 72px;
 `;
 
 export const StyledConfirmationActions = styled.div`

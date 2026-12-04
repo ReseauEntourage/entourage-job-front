@@ -109,6 +109,13 @@ describe('SupportCampaignSendForm', () => {
     expect(screen.queryByText(/d'autres régions/)).not.toBeInTheDocument();
   });
 
+  it('does not mention the region of a coach without zone', () => {
+    setup({ zoneLabel: null });
+    expect(
+      screen.queryByText(/Des candidats de votre région/)
+    ).not.toBeInTheDocument();
+  });
+
   it('keeps the input and offers to retry after a failed send', () => {
     setup({ hasFailed: true });
     expect(screen.getByTestId('support-campaign-error')).toBeInTheDocument();

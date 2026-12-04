@@ -3,6 +3,7 @@ import {
   SupportCampaign,
   SupportCampaignSendDto,
   SupportCampaignSendResult,
+  SupportCampaignState,
 } from '@/src/api/types';
 import { api } from '@/src/store/api/api.slice';
 
@@ -13,6 +14,18 @@ export const supportCampaignApi = api.injectEndpoints({
       queryFn: async () => {
         try {
           const { data } = await Api.getSupportCampaign();
+          return { data };
+        } catch (error) {
+          console.error(error);
+          return { error };
+        }
+      },
+    }),
+    /** Light state for the dashboard banner: no candidate selection. */
+    getSupportCampaignStatus: builder.query<SupportCampaignState, void>({
+      queryFn: async () => {
+        try {
+          const { data } = await Api.getSupportCampaignStatus();
           return { data };
         } catch (error) {
           console.error(error);
@@ -54,6 +67,15 @@ export const supportCampaignApi = api.injectEndpoints({
                 }
               )
             );
+            dispatch(
+              supportCampaignApi.util.updateQueryData(
+                'getSupportCampaignStatus',
+                undefined,
+                (draft) => {
+                  draft.status = 'sent';
+                }
+              )
+            );
           }
         } catch {
           // The page shows the error and keeps the coach's input
@@ -63,5 +85,8 @@ export const supportCampaignApi = api.injectEndpoints({
   }),
 });
 
-export const { useGetSupportCampaignQuery, useSendSupportCampaignMutation } =
-  supportCampaignApi;
+export const {
+  useGetSupportCampaignQuery,
+  useGetSupportCampaignStatusQuery,
+  useSendSupportCampaignMutation,
+} = supportCampaignApi;

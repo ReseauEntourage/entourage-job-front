@@ -32,32 +32,36 @@ describe('ProfileCard', () => {
   });
 
   describe('with a selection', () => {
-    it('is a checkbox card, no longer a link to the profile', () => {
+    it('has a selection checkbox and a separate profile link', () => {
       renderWithProviders(
         <ProfileCard
           {...props}
           selection={{ selected: true, onToggle: jest.fn() }}
         />
       );
-      const card = screen.getByRole('checkbox', {
+      const checkbox = screen.getByRole('checkbox', {
         name: 'Sélectionner Samir B.',
       });
-      expect(card).toHaveAttribute('aria-checked', 'true');
-      expect(
-        screen.getByRole('link', { name: /Voir le profil/ })
-      ).toHaveAttribute('target', '_blank');
+      expect(checkbox).toHaveAttribute('aria-checked', 'true');
+      // The checkbox is a real button: reachable and usable with the keyboard
+      expect(checkbox.tagName).toBe('BUTTON');
+      const link = screen.getByRole('link', { name: /Voir le profil/ });
+      expect(link).toHaveAttribute('target', '_blank');
+      // No interactive control nested in another one
+      expect(checkbox).not.toContainElement(link);
+      expect(link.closest('[role="checkbox"]')).toBeNull();
     });
 
-    it('toggles on a click or a key press', () => {
+    it('toggles once on the checkbox, and on a click anywhere on the card', () => {
       const onToggle = jest.fn();
       renderWithProviders(
         <ProfileCard {...props} selection={{ selected: false, onToggle }} />
       );
-      const card = screen.getByRole('checkbox', {
-        name: 'Sélectionner Samir B.',
-      });
-      fireEvent.click(card);
-      fireEvent.keyDown(card, { key: ' ' });
+      fireEvent.click(
+        screen.getByRole('checkbox', { name: 'Sélectionner Samir B.' })
+      );
+      expect(onToggle).toHaveBeenCalledTimes(1);
+      fireEvent.click(screen.getByText('Samir B.'));
       expect(onToggle).toHaveBeenCalledTimes(2);
     });
 

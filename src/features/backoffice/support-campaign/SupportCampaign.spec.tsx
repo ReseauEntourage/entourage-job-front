@@ -26,6 +26,7 @@ jest.mock('@/src/use-cases/support-campaign', () => ({
 jest.mock('@/src/lib/gtag', () => ({ gaEvent: jest.fn() }));
 
 const sendSupportCampaign = jest.fn();
+const refetch = jest.fn();
 
 const empty: SupportCampaignData = {
   status: 'available',
@@ -43,6 +44,7 @@ const setup = (data: Partial<SupportCampaignData> | undefined) => {
   (useGetSupportCampaignQuery as jest.Mock).mockReturnValue({
     data: data && { ...empty, ...data },
     isError: false,
+    refetch,
   });
   (useSendSupportCampaignMutation as jest.Mock).mockReturnValue([
     sendSupportCampaign,
@@ -122,5 +124,31 @@ describe('SupportCampaign', () => {
     expect(screen.getByLabelText('Votre message')).toHaveValue(
       'Bonjour {prénom},'
     );
+  });
+
+  it('reads the state again when the send fails (409, lost response)', async () => {
+    sendSupportCampaign.mockReturnValue({
+      unwrap: () => Promise.reject({ status: 409 }),
+    });
+    setup({
+      candidates: [
+        {
+          id: 'a',
+          firstName: 'Nadia',
+          lastName: 'Martin',
+          role: 'Candidat',
+          gender: 1,
+          hasPicture: false,
+          achievements: [],
+          unavailableAt: null,
+          sectorOccupations: [],
+        } as unknown as SupportCampaignData['candidates'][number],
+      ],
+    });
+    fireEvent.click(
+      screen.getByRole('checkbox', { name: 'Sélectionner Nadia M.' })
+    );
+    fireEvent.click(screen.getByTestId('support-campaign-send'));
+    await waitFor(() => expect(refetch).toHaveBeenCalled());
   });
 });

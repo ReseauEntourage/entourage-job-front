@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { SupportCampaignRecipient } from '@/src/api/types';
-import { LucidIcon } from '@/src/components/ui';
+import { LucidIcon, Text } from '@/src/components/ui';
 import { ImgUserProfile } from '@/src/components/ui/Images/ImgProfile';
 import { COLORS } from '@/src/constants/styles';
 import { useIsDesktop } from '@/src/hooks/utils';
@@ -15,6 +15,8 @@ import {
   StyledConfirmationIconCircle,
   StyledConfirmationIconDot,
   StyledConfirmationPrimaryLink,
+  StyledConfirmationCount,
+  StyledConfirmationRecipient,
   StyledConfirmationRecipients,
   StyledConfirmationSecondaryLink,
   StyledConfirmationText,
@@ -105,23 +107,25 @@ export function SupportCampaignConfirmation({
           centered
         />
         <StyledConfirmationText>
-          <strong>
+          <StyledConfirmationCount>
             {count} {count > 1 ? 'candidats' : 'candidat'}
-          </strong>{' '}
+          </StyledConfirmationCount>{' '}
           {count > 1 ? 'ont' : 'a'} reçu vos encouragements.{' '}
           {count > 1 ? 'Ils pourront' : 'Il pourra'} vous répondre dans votre
           messagerie.
         </StyledConfirmationText>
         <StyledConfirmationRecipients aria-label="Candidats qui ont reçu votre message">
           {recipients.map(({ candidateId, firstName, hasPicture }) => (
-            <li key={candidateId}>
+            <StyledConfirmationRecipient key={candidateId}>
               <ImgUserProfile
                 user={{ id: candidateId, firstName }}
                 hasPicture={hasPicture}
                 size={56}
               />
-              <span>{firstName}</span>
-            </li>
+              <Text size="small" weight="bold" color="primaryBlue">
+                {firstName}
+              </Text>
+            </StyledConfirmationRecipient>
           ))}
         </StyledConfirmationRecipients>
         <StyledConfirmationActions>

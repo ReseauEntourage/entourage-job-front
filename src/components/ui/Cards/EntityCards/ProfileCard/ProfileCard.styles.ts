@@ -25,7 +25,7 @@ export const StyledProfileCardInfoContainer = styled.div`
   bottom: 24px;
 `;
 
-export const StyledProfileCardSelection = styled.span<{ $selected: boolean }>`
+export const StyledProfileCardSelection = styled.button<{ $selected: boolean }>`
   position: absolute;
   top: 10px;
   left: 10px;
@@ -41,6 +41,13 @@ export const StyledProfileCardSelection = styled.span<{ $selected: boolean }>`
   border-radius: 8px;
   background-color: ${({ $selected }) =>
     $selected ? COLORS.primaryBlue : COLORS.white};
+  padding: 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid ${COLORS.darkTeal};
+    outline-offset: 2px;
+  }
 `;
 
 export const StyledProfileCardAvailability = styled.div`

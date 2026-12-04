@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { LucidIcon } from '@/src/components/ui';
+import { LucidIcon, Text } from '@/src/components/ui';
 import { COLORS } from '@/src/constants/styles';
 import { SUPPORT_CAMPAIGN_PATH } from '@/src/features/backoffice/support-campaign/SupportCampaign.constants';
 import { useIsDesktop } from '@/src/hooks/utils';
-import { useGetSupportCampaignQuery } from '@/src/use-cases/support-campaign';
+import { useGetSupportCampaignStatusQuery } from '@/src/use-cases/support-campaign';
 import {
   StyledSupportCampaignBanner,
   StyledSupportCampaignBannerActions,
@@ -73,7 +73,7 @@ const AvatarSilhouette = () => (
  */
 export const DashboardSupportCampaignBanner = () => {
   const isDesktop = useIsDesktop();
-  const { data } = useGetSupportCampaignQuery();
+  const { data } = useGetSupportCampaignStatusQuery();
   const [isDismissed, setIsDismissed] = useState(readDismissed);
 
   if (data?.status !== 'available' || isDismissed) {
@@ -114,7 +114,9 @@ export const DashboardSupportCampaignBanner = () => {
               Envoyer un message
               <LucidIcon name="ArrowRight" size={16} color={COLORS.darkBlue} />
             </StyledSupportCampaignBannerLink>
-            <span>Ça prend 2 minutes</span>
+            <Text size="small" color="white">
+              Ça prend 2 minutes
+            </Text>
           </StyledSupportCampaignBannerActions>
         </StyledSupportCampaignBannerText>
         <StyledSupportCampaignBannerIllustration aria-hidden="true">

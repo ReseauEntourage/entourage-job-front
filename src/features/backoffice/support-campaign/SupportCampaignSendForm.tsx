@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { PublicProfile } from '@/src/api/types';
-import { LucidIcon } from '@/src/components/ui';
+import { LucidIcon, SimpleLink, Text } from '@/src/components/ui';
+import { CardListItem } from '@/src/components/ui/CardList';
 import { ProfileCard } from '@/src/components/ui/Cards/EntityCards/ProfileCard';
 import { COLORS } from '@/src/constants/styles';
 import { useIsDesktop } from '@/src/hooks/utils';
@@ -92,13 +93,10 @@ export function SupportCampaignSendForm({
             </StyledSupportCampaignStepTitle>
             <StyledSupportCampaignStepText className={deviceClass}>
               {/* Only when every candidate is from the coach's region */}
-              {!isOtherZones && (
+              {!isOtherZones && zoneLabel && (
                 <>
                   <LucidIcon name="MapPin" size={13} color={COLORS.black} />
-                  {`Des candidats de votre région${
-                    zoneLabel ? `, ${zoneLabel}` : ''
-                  }`}{' '}
-                  ·
+                  {`Des candidats de votre région, ${zoneLabel}`} ·
                 </>
               )}
               <StyledSupportCampaignCount>
@@ -114,7 +112,7 @@ export function SupportCampaignSendForm({
         </StyledSupportCampaignSectionHeader>
         <StyledSupportCampaignGrid data-testid="support-campaign-candidates">
           {candidates.map((profile) => (
-            <li key={profile.id}>
+            <CardListItem key={profile.id} dataTestId={profile.id}>
               <ProfileCard
                 userId={profile.id}
                 firstName={profile.firstName}
@@ -133,7 +131,7 @@ export function SupportCampaignSendForm({
                   onToggle: () => toggle(profile.id),
                 }}
               />
-            </li>
+            </CardListItem>
           ))}
         </StyledSupportCampaignGrid>
       </StyledSupportCampaignSection>
@@ -173,10 +171,10 @@ export function SupportCampaignSendForm({
               size={22}
               color={COLORS.orangeSocial}
             />
-            <p>
+            <Text>
               Le message n&apos;a pas pu être envoyé. Votre texte et votre
               sélection sont conservés, vous pouvez réessayer.
-            </p>
+            </Text>
           </StyledSupportCampaignError>
         )}
         <StyledSupportCampaignFooter>
@@ -184,9 +182,14 @@ export function SupportCampaignSendForm({
             « {'{prénom}'} » est remplacé par le prénom de chaque personne, qui
             reçoit le message dans une conversation rien qu&apos;avec vous. Vos
             échanges suivent la{' '}
-            <a href={CHARTER_PATH} target="_blank" rel="noopener noreferrer">
+            <SimpleLink
+              href={CHARTER_PATH}
+              isExternal
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               charte éthique d&apos;Entourage Pro
-            </a>
+            </SimpleLink>
             .
           </StyledSupportCampaignNote>
           <StyledSupportCampaignSendButton

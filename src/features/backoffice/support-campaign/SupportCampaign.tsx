@@ -15,6 +15,7 @@ import {
   StyledSupportCampaignContainer,
   StyledSupportCampaignIntro,
   StyledSupportCampaignLead,
+  StyledSupportCampaignLeadEmphasis,
 } from './SupportCampaign.styles';
 import { SupportCampaignConfirmation } from './SupportCampaignConfirmation';
 import { SupportCampaignSendForm } from './SupportCampaignSendForm';
@@ -29,7 +30,7 @@ export function SupportCampaign() {
   const router = useRouter();
   const isDesktop = useIsDesktop();
   const { firstName, zone } = useAuthenticatedUser();
-  const { data, isError } = useGetSupportCampaignQuery();
+  const { data, isError, refetch } = useGetSupportCampaignQuery();
   const [sendSupportCampaign, { isLoading: isSending }] =
     useSendSupportCampaignMutation();
   const [hasFailed, setHasFailed] = useState(false);
@@ -51,7 +52,10 @@ export function SupportCampaign() {
       // Nothing went out: the campaign is not used up, the coach can retry
       setHasFailed(result.sent.length === 0);
     } catch {
+      // The send may have gone through anyway (another tab, a 409, a lost
+      // response): read the state again, the page shows the confirmation if so
       setHasFailed(true);
+      void refetch();
     }
   };
 
@@ -81,9 +85,9 @@ export function SupportCampaign() {
           <StyledSupportCampaignLead>
             La fin d&apos;année peut être une période difficile pour les
             personnes isolées et sans réseau professionnel.{' '}
-            <strong>
+            <StyledSupportCampaignLeadEmphasis>
               Votre soutien peut leur donner l&apos;élan pour la nouvelle année.
-            </strong>
+            </StyledSupportCampaignLeadEmphasis>
           </StyledSupportCampaignLead>
         </StyledSupportCampaignIntro>
         <SupportCampaignSendForm

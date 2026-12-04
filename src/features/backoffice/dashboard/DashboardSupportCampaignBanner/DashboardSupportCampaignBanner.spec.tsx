@@ -3,18 +3,18 @@ import { fireEvent, render, screen } from '@testing-library/react';
 // eslint-disable-next-line import-x/no-named-as-default
 import expect from 'expect';
 import React from 'react';
-import { useGetSupportCampaignQuery } from '@/src/use-cases/support-campaign';
+import { useGetSupportCampaignStatusQuery } from '@/src/use-cases/support-campaign';
 import {
   DashboardSupportCampaignBanner,
   SUPPORT_CAMPAIGN_BANNER_DISMISSED_KEY,
 } from './DashboardSupportCampaignBanner';
 
 jest.mock('@/src/use-cases/support-campaign', () => ({
-  useGetSupportCampaignQuery: jest.fn(),
+  useGetSupportCampaignStatusQuery: jest.fn(),
 }));
 
 const setup = (status: string | undefined) => {
-  (useGetSupportCampaignQuery as jest.Mock).mockReturnValue({
+  (useGetSupportCampaignStatusQuery as jest.Mock).mockReturnValue({
     data: status ? { status } : undefined,
   });
   return render(<DashboardSupportCampaignBanner />);

@@ -332,6 +332,9 @@ export type SupportCampaign = {
   status: SupportCampaignStatus;
 };
 
+/** Light state of the campaign, for the dashboard banner */
+export type SupportCampaignState = Pick<SupportCampaign, 'status'>;
+
 export type SupportCampaignSendDto = {
   candidateIds: string[];
   content: string;
