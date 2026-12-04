@@ -63,6 +63,15 @@ describe('useRoutePermissions', () => {
     expect(isAuthorized('/backoffice/dashboard')).toBe(false);
   });
 
+  it('keeps the support campaign page to coaches and signed-in users', () => {
+    const path = '/backoffice/soutien-fin-annee';
+    expect(isAuthorized(path, UserRoles.COACH)).toBe(true);
+    expect(isAuthorized(path, UserRoles.CANDIDATE)).toBe(false);
+    expect(isAuthorized(path, UserRoles.REFERER)).toBe(false);
+    expect(isAuthorized(path, UserRoles.ADMIN)).toBe(false);
+    expect(isAuthorized(path)).toBe(false);
+  });
+
   it('keeps the candidate pages out of reach of admins', () => {
     expect(
       isAuthorized('/backoffice/candidat/[candidateId]', UserRoles.ADMIN)

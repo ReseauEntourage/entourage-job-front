@@ -46,4 +46,9 @@ export const authenticatedPermissions = [
     paths: ['/backoffice/admin'],
     roles: [UserRoles.ADMIN],
   },
+  {
+    // Year-end support campaign (send page of the support message)
+    paths: ['/backoffice/soutien-fin-annee'],
+    roles: [UserRoles.COACH],
+  },
 ];

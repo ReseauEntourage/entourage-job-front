@@ -58,6 +58,10 @@ jest.mock(
 jest.mock('./DashboardDonationBlock', () => ({
   DashboardDonationBlock: mockStub('donation'),
 }));
+// Renders nothing outside the year-end support campaign: not part of the order
+jest.mock('./DashboardSupportCampaignBanner', () => ({
+  DashboardSupportCampaignBanner: () => null,
+}));
 jest.mock('./DashboardElearningNudge/DashboardElearningNudge', () => ({
   DashboardElearningNudge: mockStub('elearning-nudge'),
 }));

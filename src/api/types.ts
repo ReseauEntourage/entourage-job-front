@@ -45,6 +45,7 @@ export const APIRoutes = {
   ADMIN_REPORTS: 'admin/reports',
   NOTIFICATIONS: 'notifications',
   CURRENT: 'current',
+  SUPPORT_CAMPAIGN: 'support-campaign',
 } as const;
 
 export type APIRoute = (typeof APIRoutes)[keyof typeof APIRoutes];
@@ -307,6 +308,41 @@ export type UserStats = {
 // Whether the dashboard donation block is shown to the current user
 export type DonationBlock = {
   visible: boolean;
+};
+
+export type SupportCampaignStatus = 'inactive' | 'available' | 'sent';
+
+export type SupportCampaignRecipient = {
+  candidateId: string;
+  conversationId: string;
+  firstName: string;
+  hasPicture: boolean;
+};
+
+/** Year-end support campaign of the coaches, as decided by the API. */
+export type SupportCampaign = {
+  /** Candidates offered on the send page; only when `available` */
+  candidates: PublicProfile[];
+  /** Pre-filled message, `{prénom}` kept literal; only when `available` */
+  defaultMessage: string | null;
+  /** True when none of the candidates is from the coach's zone */
+  isOtherZones: boolean;
+  /** Candidates who received the message; only when `sent` */
+  recipients: SupportCampaignRecipient[];
+  status: SupportCampaignStatus;
+};
+
+/** Light state of the campaign, for the dashboard banner */
+export type SupportCampaignState = Pick<SupportCampaign, 'status'>;
+
+export type SupportCampaignSendDto = {
+  candidateIds: string[];
+  content: string;
+};
+
+export type SupportCampaignSendResult = {
+  failed: string[];
+  sent: SupportCampaignRecipient[];
 };
 
 // No flag defined today — messaging_ai_assistant was removed once it stopped

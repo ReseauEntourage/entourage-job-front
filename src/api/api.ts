@@ -42,6 +42,10 @@ import {
   EventsFilters,
   User,
   DonationBlock,
+  SupportCampaign,
+  SupportCampaignSendDto,
+  SupportCampaignState,
+  SupportCampaignSendResult,
   WhatsappZone,
   PublicAchievement,
   CursorPage,
@@ -1017,6 +1021,20 @@ export class APIHandler {
 
   postDismissDonationBlock(): Promise<AxiosResponse<void>> {
     return this.post(`/current/donation-block/dismiss`, {});
+  }
+
+  getSupportCampaign(): Promise<AxiosResponse<SupportCampaign>> {
+    return this.get(`/support-campaign`);
+  }
+
+  getSupportCampaignStatus(): Promise<AxiosResponse<SupportCampaignState>> {
+    return this.get(`/support-campaign/status`);
+  }
+
+  postSupportCampaignSend(
+    params: SupportCampaignSendDto
+  ): Promise<AxiosResponse<SupportCampaignSendResult>> {
+    return this.post(`/support-campaign/send`, params);
   }
 
   getCurrentWhatsappZone(): Promise<AxiosResponse<WhatsappZone>> {
