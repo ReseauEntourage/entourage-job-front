@@ -76,7 +76,7 @@ describe('SupportCampaign', () => {
     expect(screen.queryByLabelText('Votre message')).not.toBeInTheDocument();
   });
 
-  it('shows the form to a targeted coach', () => {
+  it('shows the form to a coach who has not sent yet', () => {
     setup({});
     expect(
       screen.getByText("Cette fin d'année, envoyez un message de soutien")
