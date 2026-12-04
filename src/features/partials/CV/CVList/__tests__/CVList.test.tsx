@@ -136,6 +136,9 @@ describe('CVList', () => {
     expect(
       await screen.findByText(/Vous ne trouvez pas de candidats/)
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(/de Rennes, de Lorient et de Bordeaux\./)
+    ).toBeInTheDocument();
   });
 
   it('shows an error when the API fails', async () => {
