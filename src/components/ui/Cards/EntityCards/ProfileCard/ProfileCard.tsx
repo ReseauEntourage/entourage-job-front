@@ -23,7 +23,8 @@ import { useImageFallback } from '@/src/hooks/useImageFallback';
 import { gaEvent } from '@/src/lib/gtag';
 import { Badge, BadgeVariant } from '../../../Badge';
 import { Button } from '../../../Button';
-import { EntityCard } from '../EntityCard/EntityCard';
+import { CheckBox } from '../../../Inputs/CheckBox';
+import { EntityCard, SelectableEntityCard } from '../EntityCard/EntityCard';
 import {
   StyledCTAContainer,
   StyledProfileCardAvailability,
@@ -40,6 +41,7 @@ import {
   StyledProfileCardPicture,
   StyledProfileCardPictureContainer,
   StyledProfileCardProfessionalSituation,
+  StyledProfileCardSelection,
   StyledProfileCardTags,
   StyledSeparator,
 } from './ProfileCard.styles';
@@ -59,6 +61,15 @@ export interface ProfileCardProps {
   isAvailable: boolean;
   currentJob?: string;
   recommendationReason?: MatchingReason | null;
+  /**
+   * Turns the card into a selectable item: a click (un)selects it instead of
+   * opening the profile, a checkbox shows the state, and « Voir le profil »
+   * opens the profile in a new tab.
+   */
+  selection?: {
+    selected: boolean;
+    onToggle: () => void;
+  };
 }
 
 const getLabelsDependingOnRole = (role: UserRoles) => {
@@ -97,6 +108,7 @@ export function ProfileCard({
   hasPicture,
   recommendationReason,
   achievements,
+  selection,
 }: ProfileCardProps) {
   const { urlImg } = useImageFallback({
     userId,
@@ -118,16 +130,8 @@ export function ProfileCard({
       ?.map((so) => so.occupation) as Occupation[];
   }, [sectorOccupations]);
 
-  return (
-    <EntityCard
-      href={{
-        pathname: `/backoffice/profile/[userId]`,
-        query: { userId },
-      }}
-      onClick={() => {
-        gaEvent(GA_TAGS.PAGE_ANNUAIRE_CARTE_CLIC);
-      }}
-    >
+  const content = (
+    <>
       <StyledProfileCardPictureContainer className="profile-card">
         <StyledProfileCardPicture>
           {urlImg ? (
@@ -141,6 +145,17 @@ export function ProfileCard({
           )}
           <LegacyImg src="/static/img/gradient.png" alt="" cover />
         </StyledProfileCardPicture>
+        {selection && (
+          <StyledProfileCardSelection>
+            <CheckBox
+              id={`profile-card-selection-${userId}`}
+              name={`profile-card-selection-${userId}`}
+              value={selection.selected}
+              onChange={() => selection.onToggle()}
+              useOutsideOfForm
+            />
+          </StyledProfileCardSelection>
+        )}
         <StyledProfileCardAvailability>
           <AvailabilityTag isAvailable={isAvailable} />
         </StyledProfileCardAvailability>
@@ -246,13 +261,58 @@ export function ProfileCard({
         {recommendationReason ? (
           <RecommendationReasonBadge reason={recommendationReason} />
         ) : (
-          <StyledCTAContainer>
-            <Button variant="secondary" rounded>
-              Voir le profil
-            </Button>
+          <StyledCTAContainer
+            onClick={(event) => {
+              // Opening the profile must not (un)select the card
+              if (selection) {
+                event.stopPropagation();
+              }
+            }}
+          >
+            {selection ? (
+              <Button
+                variant="secondary"
+                rounded
+                href={`/backoffice/profile/${userId}`}
+                isExternal
+                newTab
+              >
+                Voir le profil
+              </Button>
+            ) : (
+              <Button variant="secondary" rounded>
+                Voir le profil
+              </Button>
+            )}
           </StyledCTAContainer>
         )}
       </StyledProfileCardContent>
+    </>
+  );
+
+  if (selection) {
+    return (
+      <SelectableEntityCard
+        selected={selection.selected}
+        onToggle={selection.onToggle}
+        ariaLabel={`Sélectionner ${firstName} ${lastName.charAt(0)}.`}
+      >
+        {content}
+      </SelectableEntityCard>
+    );
+  }
+
+  return (
+    <EntityCard
+      href={{
+        pathname: `/backoffice/profile/[userId]`,
+        query: { userId },
+      }}
+      onClick={() => {
+        gaEvent(GA_TAGS.PAGE_ANNUAIRE_CARTE_CLIC);
+      }}
+    >
+      {content}
     </EntityCard>
   );
 }

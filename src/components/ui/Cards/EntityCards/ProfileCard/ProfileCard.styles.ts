@@ -25,6 +25,13 @@ export const StyledProfileCardInfoContainer = styled.div`
   bottom: 24px;
 `;
 
+export const StyledProfileCardSelection = styled.div`
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+`;
+
 export const StyledProfileCardAvailability = styled.div`
   position: absolute;
   display: flex;
