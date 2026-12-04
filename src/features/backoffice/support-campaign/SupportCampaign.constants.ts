@@ -15,3 +15,16 @@ export const getSelectionCountLabel = (selected: number, total: number) => {
 
 export const getSendLabel = (selected: number) =>
   `Envoyer à ${selected} ${selected > 1 ? 'personnes' : 'personne'}`;
+
+const ZONE_LABELS: Record<string, string> = {
+  PARIS: 'Paris',
+  LYON: 'Lyon',
+  LILLE: 'Lille',
+  LORIENT: 'Lorient',
+  RENNES: 'Rennes',
+  SUDOUEST: 'Sud-Ouest',
+};
+
+/** Name of the coach's region, or null outside the named zones */
+export const getZoneLabel = (zone?: string | null) =>
+  (zone && ZONE_LABELS[zone]) || null;

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { keyframes, styled } from 'styled-components';
 import { COLORS } from '@/src/constants/styles';
 
@@ -15,9 +16,11 @@ const confettiFall = keyframes`
   }
 `;
 
+// Over the whole viewport, like in the mockup, without catching clicks
 export const StyledConfettiLayer = styled.div`
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 1;
   overflow: hidden;
   pointer-events: none;
 
@@ -48,7 +51,7 @@ export const StyledConfirmationContainer = styled.div`
   position: relative;
   display: flex;
   justify-content: center;
-  padding: 24px 0 56px;
+  padding: 16px 0 32px;
 `;
 
 export const StyledConfirmationCard = styled.section`
@@ -71,28 +74,77 @@ export const StyledConfirmationCard = styled.section`
 `;
 
 export const StyledConfirmationIcon = styled.span`
+  position: relative;
+  display: block;
+  width: 116px;
+  height: 116px;
+`;
+
+export const StyledConfirmationIconDot = styled.span`
+  position: absolute;
+  left: -8px;
+  bottom: 6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: ${COLORS.orangeSocial};
+`;
+
+export const StyledConfirmationIconCircle = styled.span`
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 116px;
-  height: 116px;
   border-radius: 50%;
   background-color: ${COLORS.primaryBlue};
+`;
+
+export const StyledConfirmationText = styled.p`
+  max-width: 480px;
+  margin: 0;
+  color: ${COLORS.black};
+  font-size: 16px;
+  line-height: 1.7;
+
+  strong {
+    color: ${COLORS.primaryBlue};
+    font-weight: 700;
+  }
 `;
 
 export const StyledConfirmationRecipients = styled.ul`
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 16px;
-  margin: 0;
+  gap: 6px;
+  margin: 4px 0 0;
   padding: 0;
   list-style: none;
 
   li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 72px;
     color: ${COLORS.primaryBlue};
+    font-size: 13px;
     font-weight: 700;
   }
+`;
+
+export const StyledConfirmationAvatar = styled.span<{ $color: string }>`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: ${({ $color }) => $color};
+  color: ${COLORS.white};
+  font-size: 18px;
+  font-weight: 900;
 `;
 
 export const StyledConfirmationActions = styled.div`
@@ -100,8 +152,35 @@ export const StyledConfirmationActions = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+`;
 
-  button {
-    min-height: 44px;
-  }
+const confirmationLinkBase = `
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+`;
+
+export const StyledConfirmationPrimaryLink = styled(Link)`
+  ${confirmationLinkBase}
+  padding: 15px 34px;
+  background-color: ${COLORS.orangeSocial};
+  color: ${COLORS.white};
+  font-size: 16px;
+`;
+
+export const StyledConfirmationSecondaryLink = styled(Link)`
+  ${confirmationLinkBase}
+  padding: 13px 28px;
+  border: 2px solid ${COLORS.primaryBlue};
+  background-color: ${COLORS.white};
+  color: ${COLORS.darkTeal};
 `;

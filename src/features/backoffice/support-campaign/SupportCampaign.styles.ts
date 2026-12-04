@@ -1,8 +1,23 @@
+import Link from 'next/link';
 import { styled } from 'styled-components';
 import { COLORS } from '@/src/constants/styles';
 
 // Touch area of the buttons
 const MIN_TOUCH_SIZE = 44;
+
+/** Wave pattern of the design system, under the whole page */
+export const StyledSupportCampaignBackground = styled.div`
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+  padding: 40px 48px 64px;
+  background: ${COLORS.blueShade1} url('/static/img/wave-pattern-blue-pro.png')
+    center top / cover no-repeat;
+
+  &.mobile {
+    padding: 24px 16px 48px;
+  }
+`;
 
 export const StyledSupportCampaignContainer = styled.div`
   display: flex;
@@ -17,7 +32,101 @@ export const StyledSupportCampaignIntro = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 22px;
+`;
+
+/** Pill link back to the dashboard */
+export const StyledSupportCampaignBackLink = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: ${MIN_TOUCH_SIZE}px;
+  box-sizing: border-box;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: ${COLORS.white};
+  color: ${COLORS.darkTeal};
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+`;
+
+/** Title in two pills: a tilted white one, then a blue one */
+export const StyledSupportCampaignTitle = styled.h1`
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+
+  &.mobile {
+    font-size: 28px;
+  }
+
+  &.center {
+    align-items: center;
+    font-size: 28px;
+  }
+`;
+
+export const StyledSupportCampaignTitleFirstLine = styled.span`
+  position: relative;
+  padding: 0.26em 0.85em;
+  border-radius: 999px;
+  background-color: ${COLORS.white};
+  box-shadow: 0 8px 22px rgba(18, 90, 102, 0.18);
+  color: ${COLORS.primaryBlue};
+  transform: rotate(-2deg);
+
+  &.muted {
+    background-color: ${COLORS.sectionMuted};
+  }
+`;
+
+export const StyledSupportCampaignTitleSparks = styled.span`
+  position: absolute;
+  top: -0.55em;
+  right: -1.15em;
+  width: 1em;
+  height: 0.9em;
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+`;
+
+export const StyledSupportCampaignTitleSecondLine = styled.span`
+  margin-top: -0.22em;
+  margin-left: 1.3em;
+  padding: 0.26em 0.85em;
+  border-radius: 999px;
+  background-color: ${COLORS.primaryBlue};
+  box-shadow: 0 8px 22px rgba(18, 90, 102, 0.22);
+  color: ${COLORS.white};
+
+  &.center {
+    margin-left: 0;
+  }
+`;
+
+export const StyledSupportCampaignLead = styled.p`
+  max-width: 640px;
+  margin: 0;
+  padding: 14px 22px;
+  border-radius: 20px;
+  background-color: ${COLORS.white};
+  color: ${COLORS.black};
+  font-size: 16px;
+  line-height: 1.7;
+
+  strong {
+    font-weight: 700;
+  }
 `;
 
 export const StyledSupportCampaignSection = styled.section`
@@ -39,16 +148,23 @@ export const StyledSupportCampaignSectionHeader = styled.div`
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-
-  button {
-    min-height: ${MIN_TOUCH_SIZE}px;
-  }
 `;
 
-export const StyledSupportCampaignStepTitle = styled.div`
+export const StyledSupportCampaignStep = styled.div`
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+`;
+
+export const StyledSupportCampaignStepTitle = styled.h2`
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 14px;
+  margin: 0;
+  color: ${COLORS.primaryBlue};
+  font-size: 24px;
+  font-weight: 900;
 `;
 
 export const StyledSupportCampaignStepNumber = styled.span`
@@ -61,8 +177,64 @@ export const StyledSupportCampaignStepNumber = styled.span`
   border-radius: 50%;
   background-color: ${COLORS.primaryBlue};
   color: ${COLORS.white};
+  font-size: 21px;
+  font-weight: 900;
+`;
+
+/** Text aligned with the title, after the step number */
+export const StyledSupportCampaignStepText = styled.p`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 56px;
+  color: ${COLORS.black};
+  font-size: 14px;
+
+  &.mobile {
+    margin-left: 0;
+  }
+`;
+
+export const StyledSupportCampaignCount = styled.strong`
+  color: ${COLORS.darkTeal};
+  font-weight: 600;
+`;
+
+export const StyledSupportCampaignPillButton = styled.button`
+  min-height: ${MIN_TOUCH_SIZE}px;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 999px;
+  background-color: ${COLORS.primaryBlue};
+  color: ${COLORS.white};
+  font-family: inherit;
+  font-size: 15px;
   font-weight: 700;
-  font-size: 20px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid ${COLORS.darkTeal};
+    outline-offset: 3px;
+  }
+`;
+
+export const StyledSupportCampaignGrid = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+`;
+
+export const StyledSupportCampaignEditableBadge = styled.span`
+  padding: 4px 14px;
+  border-radius: 999px;
+  background-color: ${COLORS.lightOrange};
+  color: ${COLORS.black};
+  font-size: 12px;
+  font-weight: 600;
 `;
 
 export const StyledSupportCampaignTextArea = styled.textarea`
@@ -85,16 +257,28 @@ export const StyledSupportCampaignTextArea = styled.textarea`
   }
 `;
 
+export const StyledSupportCampaignError = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background-color: ${COLORS.lightOrange};
+  color: ${COLORS.black};
+  font-size: 14px;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+`;
+
 export const StyledSupportCampaignFooter = styled.div`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-
-  button {
-    min-height: ${MIN_TOUCH_SIZE}px;
-  }
 `;
 
 export const StyledSupportCampaignNote = styled.p`
@@ -108,7 +292,38 @@ export const StyledSupportCampaignNote = styled.p`
   }
 `;
 
-export const StyledSupportCampaignCount = styled.strong`
-  color: ${COLORS.darkTeal};
-  font-weight: 600;
+/** Main action: orange pill, greyed out while nothing is selected */
+export const StyledSupportCampaignSendButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 300px;
+  min-height: ${MIN_TOUCH_SIZE}px;
+  box-sizing: border-box;
+  padding: 15px 34px;
+  border: none;
+  border-radius: 999px;
+  background-color: ${COLORS.orangeSocial};
+  color: ${COLORS.white};
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:disabled {
+    background-color: ${COLORS.gray};
+    color: ${COLORS.darkGray};
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${COLORS.darkTeal};
+    outline-offset: 3px;
+  }
+
+  &.mobile {
+    width: 100%;
+    min-width: 0;
+  }
 `;

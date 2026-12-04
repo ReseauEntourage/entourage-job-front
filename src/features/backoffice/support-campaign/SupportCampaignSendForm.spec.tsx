@@ -33,6 +33,7 @@ const setup = (overrides: Partial<SupportCampaignSendFormProps> = {}) => {
     <SupportCampaignSendForm
       candidates={[candidate('a', 'Nadia'), candidate('b', 'Awa')]}
       isOtherZones={false}
+      zoneLabel="Lyon"
       defaultMessage="Bonjour {prénom},"
       isSending={false}
       hasFailed={false}
@@ -55,7 +56,7 @@ describe('SupportCampaignSendForm', () => {
       'Bonjour {prénom},'
     );
     expect(
-      screen.getByText(/Des candidats de votre région/)
+      screen.getByText(/Des candidats de votre région, Lyon/)
     ).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: /charte éthique/ })

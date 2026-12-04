@@ -25,11 +25,22 @@ export const StyledProfileCardInfoContainer = styled.div`
   bottom: 24px;
 `;
 
-export const StyledProfileCardSelection = styled.div`
+export const StyledProfileCardSelection = styled.span<{ $selected: boolean }>`
   position: absolute;
   top: 10px;
   left: 10px;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 2px solid
+    ${({ $selected }) => ($selected ? COLORS.primaryBlue : COLORS.mediumGray)};
+  border-radius: 8px;
+  background-color: ${({ $selected }) =>
+    $selected ? COLORS.primaryBlue : COLORS.white};
 `;
 
 export const StyledProfileCardAvailability = styled.div`

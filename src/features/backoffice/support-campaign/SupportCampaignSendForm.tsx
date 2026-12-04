@@ -1,10 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { PublicProfile } from '@/src/api/types';
-import { Alert, Badge, BadgeVariant, Button, Text } from '@/src/components/ui';
-import { AlertType } from '@/src/components/ui/Alert/Alert.types';
-import { CardList, CardListItem } from '@/src/components/ui/CardList';
+import { LucidIcon } from '@/src/components/ui';
 import { ProfileCard } from '@/src/components/ui/Cards/EntityCards/ProfileCard';
-import { H2 } from '@/src/components/ui/Headings';
+import { COLORS } from '@/src/constants/styles';
 import { useIsDesktop } from '@/src/hooks/utils';
 import {
   CHARTER_PATH,
@@ -13,11 +11,18 @@ import {
 } from './SupportCampaign.constants';
 import {
   StyledSupportCampaignCount,
+  StyledSupportCampaignEditableBadge,
+  StyledSupportCampaignError,
   StyledSupportCampaignFooter,
+  StyledSupportCampaignGrid,
   StyledSupportCampaignNote,
+  StyledSupportCampaignPillButton,
   StyledSupportCampaignSection,
   StyledSupportCampaignSectionHeader,
+  StyledSupportCampaignSendButton,
+  StyledSupportCampaignStep,
   StyledSupportCampaignStepNumber,
+  StyledSupportCampaignStepText,
   StyledSupportCampaignStepTitle,
   StyledSupportCampaignTextArea,
 } from './SupportCampaign.styles';
@@ -25,6 +30,8 @@ import {
 export interface SupportCampaignSendFormProps {
   candidates: PublicProfile[];
   isOtherZones: boolean;
+  /** Name of the coach's region, when known */
+  zoneLabel: string | null;
   defaultMessage: string;
   isSending: boolean;
   /** True when the last send reached nobody: the input is kept for a retry */
@@ -33,18 +40,20 @@ export interface SupportCampaignSendFormProps {
 }
 
 /**
- * Step 1: pick the candidates (directory cards with a checkbox). Step 2:
+ * Step 1: pick the candidates (directory cards that can be selected). Step 2:
  * read, edit and send the pre-filled message, on the same page.
  */
 export function SupportCampaignSendForm({
   candidates,
   isOtherZones,
+  zoneLabel,
   defaultMessage,
   isSending,
   hasFailed,
   onSend,
 }: SupportCampaignSendFormProps) {
   const isDesktop = useIsDesktop();
+  const deviceClass = isDesktop ? '' : 'mobile';
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [content, setContent] = useState(defaultMessage);
 
@@ -62,92 +71,109 @@ export function SupportCampaignSendForm({
   const toggleAll = () =>
     setSelectedIds(allSelected ? [] : candidates.map(({ id }) => id));
 
-  const cards = useMemo(
-    () =>
-      candidates.map((profile) => (
-        <CardListItem key={profile.id} dataTestId={profile.id}>
-          <ProfileCard
-            userId={profile.id}
-            firstName={profile.firstName}
-            lastName={profile.lastName}
-            role={profile.role}
-            gender={profile.gender}
-            department={profile.department}
-            sectorOccupations={profile.sectorOccupations}
-            job={profile.currentJob}
-            isAvailable={!profile.unavailableAt}
-            hasPicture={profile.hasPicture}
-            currentJob={profile.currentJob}
-            achievements={profile.achievements}
-            selection={{
-              selected: selectedIds.includes(profile.id),
-              onToggle: () => toggle(profile.id),
-            }}
-          />
-        </CardListItem>
-      )),
-    [candidates, selectedIds]
-  );
+  const getSendButtonLabel = () => {
+    if (selectedIds.length === 0) {
+      return 'Choisissez au moins une personne';
+    }
+    return hasFailed ? "Réessayer l'envoi" : getSendLabel(selectedIds.length);
+  };
 
   return (
     <>
-      <StyledSupportCampaignSection className={isDesktop ? '' : 'mobile'}>
+      <StyledSupportCampaignSection className={deviceClass}>
         <StyledSupportCampaignSectionHeader>
-          <div>
+          <StyledSupportCampaignStep>
             <StyledSupportCampaignStepTitle>
               <StyledSupportCampaignStepNumber aria-hidden="true">
                 1
               </StyledSupportCampaignStepNumber>
-              <H2 title="Choisissez à qui écrire" color="primaryBlue" />
+              Choisissez à qui écrire
             </StyledSupportCampaignStepTitle>
-            <Text>
+            <StyledSupportCampaignStepText className={deviceClass}>
+              <LucidIcon name="MapPin" size={13} color={COLORS.black} />
               {isOtherZones
                 ? "Il n'y a pas de candidat disponible dans votre région pour le moment. Voici des personnes d'autres régions qui seraient heureuses de recevoir votre message."
-                : 'Des candidats de votre région'}{' '}
-              ·{' '}
+                : `Des candidats de votre région${
+                    zoneLabel ? `, ${zoneLabel}` : ''
+                  }`}{' '}
+              ·
               <StyledSupportCampaignCount>
                 {getSelectionCountLabel(selectedIds.length, candidates.length)}
               </StyledSupportCampaignCount>
-            </Text>
-          </div>
+            </StyledSupportCampaignStepText>
+          </StyledSupportCampaignStep>
           {candidates.length > 0 && (
-            <Button variant="primary" rounded onClick={toggleAll}>
+            <StyledSupportCampaignPillButton type="button" onClick={toggleAll}>
               {allSelected ? 'Tout désélectionner' : 'Tout sélectionner'}
-            </Button>
+            </StyledSupportCampaignPillButton>
           )}
         </StyledSupportCampaignSectionHeader>
-        <CardList list={cards} dataTestId="support-campaign-candidates" />
+        <StyledSupportCampaignGrid data-testid="support-campaign-candidates">
+          {candidates.map((profile) => (
+            <li key={profile.id}>
+              <ProfileCard
+                userId={profile.id}
+                firstName={profile.firstName}
+                lastName={profile.lastName}
+                role={profile.role}
+                gender={profile.gender}
+                department={profile.department}
+                sectorOccupations={profile.sectorOccupations}
+                job={profile.currentJob}
+                isAvailable={!profile.unavailableAt}
+                hasPicture={profile.hasPicture}
+                currentJob={profile.currentJob}
+                achievements={profile.achievements}
+                selection={{
+                  selected: selectedIds.includes(profile.id),
+                  onToggle: () => toggle(profile.id),
+                }}
+              />
+            </li>
+          ))}
+        </StyledSupportCampaignGrid>
       </StyledSupportCampaignSection>
 
-      <StyledSupportCampaignSection className={isDesktop ? '' : 'mobile'}>
+      <StyledSupportCampaignSection className={deviceClass}>
         <StyledSupportCampaignStepTitle>
           <StyledSupportCampaignStepNumber aria-hidden="true">
             2
           </StyledSupportCampaignStepNumber>
-          <label htmlFor="support-campaign-message">
-            <H2 title="Votre message" color="primaryBlue" />
-          </label>
-          <Badge variant={BadgeVariant.Orange} borderRadius="large">
-            <Text size="small" weight="semibold">
-              Modifiable
-            </Text>
-          </Badge>
+          Votre message
+          <StyledSupportCampaignEditableBadge>
+            Modifiable
+          </StyledSupportCampaignEditableBadge>
         </StyledSupportCampaignStepTitle>
-        <Text>
+        <StyledSupportCampaignStepText
+          as="label"
+          htmlFor="support-campaign-message"
+          className={deviceClass}
+        >
           Déjà rédigé pour vous. Ajoutez une touche personnelle si vous le
           souhaitez.
-        </Text>
+        </StyledSupportCampaignStepText>
         <StyledSupportCampaignTextArea
           id="support-campaign-message"
+          aria-label="Votre message"
           value={content}
           maxLength={12000}
           onChange={(event) => setContent(event.target.value)}
         />
         {hasFailed && (
-          <Alert type={AlertType.Error} dataTestId="support-campaign-error">
-            Le message n&apos;a pas pu être envoyé. Votre texte et votre
-            sélection sont conservés, vous pouvez réessayer.
-          </Alert>
+          <StyledSupportCampaignError
+            role="alert"
+            data-testid="support-campaign-error"
+          >
+            <LucidIcon
+              name="CircleExclamationPoint"
+              size={22}
+              color={COLORS.orangeSocial}
+            />
+            <p>
+              Le message n&apos;a pas pu être envoyé. Votre texte et votre
+              sélection sont conservés, vous pouvez réessayer.
+            </p>
+          </StyledSupportCampaignError>
         )}
         <StyledSupportCampaignFooter>
           <StyledSupportCampaignNote>
@@ -159,19 +185,16 @@ export function SupportCampaignSendForm({
             </a>
             .
           </StyledSupportCampaignNote>
-          <Button
-            variant="primary"
-            rounded
+          <StyledSupportCampaignSendButton
+            type="button"
+            className={deviceClass}
             disabled={!canSend || isSending}
             onClick={() => onSend({ candidateIds: selectedIds, content })}
-            dataTestId="support-campaign-send"
+            data-testid="support-campaign-send"
           >
-            {selectedIds.length === 0
-              ? 'Choisissez au moins une personne'
-              : hasFailed
-                ? "Réessayer l'envoi"
-                : getSendLabel(selectedIds.length)}
-          </Button>
+            {selectedIds.length > 0 && <LucidIcon name="Send" size={18} />}
+            {getSendButtonLabel()}
+          </StyledSupportCampaignSendButton>
         </StyledSupportCampaignFooter>
       </StyledSupportCampaignSection>
     </>

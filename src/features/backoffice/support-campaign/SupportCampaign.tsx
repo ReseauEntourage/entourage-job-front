@@ -1,21 +1,24 @@
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react';
-import { Button, LucidIcon, Section, Text } from '@/src/components/ui';
-import { H1 } from '@/src/components/ui/Headings';
+import { LucidIcon } from '@/src/components/ui';
 import { Spinner } from '@/src/components/ui/Spinner';
 import { useAuthenticatedUser } from '@/src/hooks/authentication/useAuthenticatedUser';
+import { useIsDesktop } from '@/src/hooks/utils';
 import {
   useGetSupportCampaignQuery,
   useSendSupportCampaignMutation,
 } from '@/src/use-cases/support-campaign';
-import { StyledBackofficeBackground } from '../Backoffice.styles';
-import { DASHBOARD_PATH } from './SupportCampaign.constants';
+import { DASHBOARD_PATH, getZoneLabel } from './SupportCampaign.constants';
 import {
+  StyledSupportCampaignBackground,
+  StyledSupportCampaignBackLink,
   StyledSupportCampaignContainer,
   StyledSupportCampaignIntro,
+  StyledSupportCampaignLead,
 } from './SupportCampaign.styles';
 import { SupportCampaignConfirmation } from './SupportCampaignConfirmation';
 import { SupportCampaignSendForm } from './SupportCampaignSendForm';
+import { SupportCampaignTitle } from './SupportCampaignTitle';
 
 /**
  * Send page of the year-end support message. What it shows is decided by the
@@ -24,7 +27,8 @@ import { SupportCampaignSendForm } from './SupportCampaignSendForm';
  */
 export function SupportCampaign() {
   const router = useRouter();
-  const { firstName } = useAuthenticatedUser();
+  const isDesktop = useIsDesktop();
+  const { firstName, zone } = useAuthenticatedUser();
   const { data, isError } = useGetSupportCampaignQuery();
   const [sendSupportCampaign, { isLoading: isSending }] =
     useSendSupportCampaignMutation();
@@ -66,29 +70,26 @@ export function SupportCampaign() {
     return (
       <>
         <StyledSupportCampaignIntro>
-          <Button
-            variant="text"
-            rounded
-            href={DASHBOARD_PATH}
-            prependIcon={<LucidIcon name="ArrowLeft" />}
-          >
+          <StyledSupportCampaignBackLink href={DASHBOARD_PATH}>
+            <LucidIcon name="ArrowLeft" size={16} />
             Retour au tableau de bord
-          </Button>
-          <H1
-            title="Cette fin d'année, envoyez un message de soutien"
-            color="primaryBlue"
+          </StyledSupportCampaignBackLink>
+          <SupportCampaignTitle
+            firstLine="Cette fin d'année,"
+            secondLine="envoyez un message de soutien"
           />
-          <Text size="large">
+          <StyledSupportCampaignLead>
             La fin d&apos;année peut être une période difficile pour les
             personnes isolées et sans réseau professionnel.{' '}
             <strong>
               Votre soutien peut leur donner l&apos;élan pour la nouvelle année.
             </strong>
-          </Text>
+          </StyledSupportCampaignLead>
         </StyledSupportCampaignIntro>
         <SupportCampaignSendForm
           candidates={data.candidates}
           isOtherZones={data.isOtherZones}
+          zoneLabel={getZoneLabel(zone)}
           defaultMessage={data.defaultMessage ?? ''}
           isSending={isSending}
           hasFailed={hasFailed}
@@ -99,12 +100,10 @@ export function SupportCampaign() {
   };
 
   return (
-    <StyledBackofficeBackground>
-      <Section className="custom-page">
-        <StyledSupportCampaignContainer>
-          {renderContent()}
-        </StyledSupportCampaignContainer>
-      </Section>
-    </StyledBackofficeBackground>
+    <StyledSupportCampaignBackground className={isDesktop ? '' : 'mobile'}>
+      <StyledSupportCampaignContainer>
+        {renderContent()}
+      </StyledSupportCampaignContainer>
+    </StyledSupportCampaignBackground>
   );
 }

@@ -9,6 +9,7 @@ import {
 } from '@/src/api/types';
 import { AvailabilityTag } from '@/src/components/ui/AvailabilityTag';
 import { H3, H6 } from '@/src/components/ui/Headings';
+import { LucidIcon } from '@/src/components/ui/Icons/LucidIcon';
 import { LegacyImg } from '@/src/components/ui/Images/LegacyImg';
 import { RecommendationReasonBadge } from '@/src/components/ui/RecommendationReasonBadge/RecommendationReasonBadge';
 import { SvgIcon } from '@/src/components/ui/SvgIcon/SvgIcon';
@@ -23,7 +24,6 @@ import { useImageFallback } from '@/src/hooks/useImageFallback';
 import { gaEvent } from '@/src/lib/gtag';
 import { Badge, BadgeVariant } from '../../../Badge';
 import { Button } from '../../../Button';
-import { CheckBox } from '../../../Inputs/CheckBox';
 import { EntityCard, SelectableEntityCard } from '../EntityCard/EntityCard';
 import {
   StyledCTAContainer,
@@ -146,14 +146,19 @@ export function ProfileCard({
           <LegacyImg src="/static/img/gradient.png" alt="" cover />
         </StyledProfileCardPicture>
         {selection && (
-          <StyledProfileCardSelection>
-            <CheckBox
-              id={`profile-card-selection-${userId}`}
-              name={`profile-card-selection-${userId}`}
-              value={selection.selected}
-              onChange={() => selection.onToggle()}
-              useOutsideOfForm
-            />
+          // The whole card is the checkbox: this box only shows its state
+          <StyledProfileCardSelection
+            aria-hidden="true"
+            $selected={selection.selected}
+          >
+            {selection.selected && (
+              <LucidIcon
+                name="Check"
+                size={15}
+                color={COLORS.white}
+                stroke="bold"
+              />
+            )}
           </StyledProfileCardSelection>
         )}
         <StyledProfileCardAvailability>

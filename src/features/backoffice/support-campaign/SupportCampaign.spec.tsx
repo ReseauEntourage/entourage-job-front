@@ -36,7 +36,10 @@ const empty: SupportCampaignData = {
 };
 
 const setup = (data: Partial<SupportCampaignData> | undefined) => {
-  (useAuthenticatedUser as jest.Mock).mockReturnValue({ firstName: 'Camille' });
+  (useAuthenticatedUser as jest.Mock).mockReturnValue({
+    firstName: 'Camille',
+    zone: 'LYON',
+  });
   (useGetSupportCampaignQuery as jest.Mock).mockReturnValue({
     data: data && { ...empty, ...data },
     isError: false,
@@ -78,9 +81,9 @@ describe('SupportCampaign', () => {
 
   it('shows the form to a coach who has not sent yet', () => {
     setup({});
-    expect(
-      screen.getByText("Cette fin d'année, envoyez un message de soutien")
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      "Cette fin d'année,envoyez un message de soutien"
+    );
     expect(screen.getByLabelText('Votre message')).toBeInTheDocument();
     expect(replace).not.toHaveBeenCalled();
   });

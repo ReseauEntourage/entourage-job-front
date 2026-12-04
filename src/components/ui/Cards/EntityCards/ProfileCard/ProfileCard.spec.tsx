@@ -48,7 +48,7 @@ describe('ProfileCard', () => {
       ).toHaveAttribute('target', '_blank');
     });
 
-    it('toggles on a click, a key press or the checkbox', () => {
+    it('toggles on a click or a key press', () => {
       const onToggle = jest.fn();
       renderWithProviders(
         <ProfileCard {...props} selection={{ selected: false, onToggle }} />
@@ -58,12 +58,7 @@ describe('ProfileCard', () => {
       });
       fireEvent.click(card);
       fireEvent.keyDown(card, { key: ' ' });
-      fireEvent.click(
-        document.getElementById(
-          'profile-card-selection-candidate-id'
-        ) as HTMLElement
-      );
-      expect(onToggle).toHaveBeenCalledTimes(3);
+      expect(onToggle).toHaveBeenCalledTimes(2);
     });
 
     it('opens the profile without toggling the card', () => {

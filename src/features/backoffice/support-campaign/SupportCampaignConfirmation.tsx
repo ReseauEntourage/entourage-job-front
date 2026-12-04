@@ -1,7 +1,6 @@
 import React, { useMemo } from 'react';
 import { SupportCampaignRecipient } from '@/src/api/types';
-import { Button, LucidIcon, Text } from '@/src/components/ui';
-import { H2 } from '@/src/components/ui/Headings';
+import { LucidIcon } from '@/src/components/ui';
 import { COLORS } from '@/src/constants/styles';
 import { useIsDesktop } from '@/src/hooks/utils';
 import { DASHBOARD_PATH, MESSAGING_PATH } from './SupportCampaign.constants';
@@ -9,11 +8,18 @@ import {
   StyledConfetti,
   StyledConfettiLayer,
   StyledConfirmationActions,
+  StyledConfirmationAvatar,
   StyledConfirmationCard,
   StyledConfirmationContainer,
   StyledConfirmationIcon,
+  StyledConfirmationIconCircle,
+  StyledConfirmationIconDot,
+  StyledConfirmationPrimaryLink,
   StyledConfirmationRecipients,
+  StyledConfirmationSecondaryLink,
+  StyledConfirmationText,
 } from './SupportCampaignConfirmation.styles';
+import { SupportCampaignTitle } from './SupportCampaignTitle';
 
 const CONFETTI_COLORS = [
   COLORS.primaryBlue,
@@ -42,6 +48,13 @@ const buildConfetti = () => {
     delay: `${(random() * 2).toFixed(2)}s`,
   }));
 };
+
+const AVATAR_COLORS = [
+  COLORS.extraLightBrown,
+  COLORS.blueShade1,
+  COLORS.lightOrange,
+  COLORS.primaryBlue,
+];
 
 export interface SupportCampaignConfirmationProps {
   coachFirstName: string;
@@ -83,30 +96,50 @@ export function SupportCampaignConfirmation({
       </StyledConfettiLayer>
       <StyledConfirmationCard className={isDesktop ? '' : 'mobile'}>
         <StyledConfirmationIcon aria-hidden="true">
-          <LucidIcon name="Check" size={52} color={COLORS.white} />
+          <StyledConfirmationIconDot />
+          <StyledConfirmationIconCircle>
+            <LucidIcon
+              name="Check"
+              size={52}
+              color={COLORS.white}
+              stroke="bold"
+            />
+          </StyledConfirmationIconCircle>
         </StyledConfirmationIcon>
-        <H2
-          title={`Merci ${coachFirstName}, vos messages ont bien été envoyés`}
-          color="primaryBlue"
-          center
+        <SupportCampaignTitle
+          firstLine={`Merci ${coachFirstName},`}
+          secondLine="vos messages ont bien été envoyés"
+          centered
         />
-        <Text center>
-          {count} {count > 1 ? 'candidats ont' : 'candidat a'} reçu vos
-          encouragements. {count > 1 ? 'Ils pourront' : 'Il pourra'} vous
-          répondre dans votre messagerie.
-        </Text>
+        <StyledConfirmationText>
+          <strong>
+            {count} {count > 1 ? 'candidats' : 'candidat'}
+          </strong>{' '}
+          {count > 1 ? 'ont' : 'a'} reçu vos encouragements.{' '}
+          {count > 1 ? 'Ils pourront' : 'Il pourra'} vous répondre dans votre
+          messagerie.
+        </StyledConfirmationText>
         <StyledConfirmationRecipients aria-label="Candidats qui ont reçu votre message">
-          {recipients.map(({ candidateId, firstName }) => (
-            <li key={candidateId}>{firstName}</li>
+          {recipients.map(({ candidateId, firstName }, index) => (
+            <li key={candidateId}>
+              <StyledConfirmationAvatar
+                aria-hidden="true"
+                $color={AVATAR_COLORS[index % AVATAR_COLORS.length]}
+              >
+                {firstName.charAt(0).toUpperCase()}
+              </StyledConfirmationAvatar>
+              {firstName}
+            </li>
           ))}
         </StyledConfirmationRecipients>
         <StyledConfirmationActions>
-          <Button variant="primary" rounded href={MESSAGING_PATH}>
+          <StyledConfirmationPrimaryLink href={MESSAGING_PATH}>
+            <LucidIcon name="MessageCircle" size={18} color={COLORS.white} />
             Voir mes conversations
-          </Button>
-          <Button variant="secondary" rounded href={DASHBOARD_PATH}>
+          </StyledConfirmationPrimaryLink>
+          <StyledConfirmationSecondaryLink href={DASHBOARD_PATH}>
             Retour au tableau de bord
-          </Button>
+          </StyledConfirmationSecondaryLink>
         </StyledConfirmationActions>
       </StyledConfirmationCard>
     </StyledConfirmationContainer>

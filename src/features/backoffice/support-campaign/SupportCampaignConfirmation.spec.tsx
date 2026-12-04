@@ -16,10 +16,16 @@ describe('SupportCampaignConfirmation', () => {
         ]}
       />
     );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'Merci Camille,vos messages ont bien été envoyés'
+    );
     expect(
-      screen.getByText('Merci Camille, vos messages ont bien été envoyés')
+      screen.getByText(
+        (_, element) =>
+          element?.tagName === 'P' &&
+          (element.textContent ?? '').startsWith('2 candidats ont reçu vos')
+      )
     ).toBeInTheDocument();
-    expect(screen.getByText(/2 candidats ont reçu vos/)).toBeInTheDocument();
     const list = screen.getByRole('list', {
       name: 'Candidats qui ont reçu votre message',
     });
@@ -27,7 +33,7 @@ describe('SupportCampaignConfirmation', () => {
       within(list)
         .getAllByRole('listitem')
         .map((item) => item.textContent)
-    ).toEqual(['Samir', 'Nadia']);
+    ).toEqual(['SSamir', 'NNadia']);
     expect(
       screen.getByRole('link', { name: /Voir mes conversations/ })
     ).toHaveAttribute('href', '/backoffice/messaging');
