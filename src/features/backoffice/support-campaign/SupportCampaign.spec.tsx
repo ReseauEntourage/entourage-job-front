@@ -126,9 +126,11 @@ describe('SupportCampaign', () => {
     );
   });
 
-  it('reads the state again when the send fails (409, lost response)', async () => {
+  it('reads the state again when the send fails, and once more after a 409', async () => {
+    jest.useFakeTimers();
     sendSupportCampaign.mockReturnValue({
-      unwrap: () => Promise.reject({ status: 409 }),
+      unwrap: () =>
+        Promise.reject({ isAxiosError: true, response: { status: 409 } }),
     });
     setup({
       candidates: [
@@ -149,6 +151,9 @@ describe('SupportCampaign', () => {
       screen.getByRole('checkbox', { name: 'Sélectionner Nadia M.' })
     );
     fireEvent.click(screen.getByTestId('support-campaign-send'));
-    await waitFor(() => expect(refetch).toHaveBeenCalled());
+    await waitFor(() => expect(refetch).toHaveBeenCalledTimes(1));
+    jest.advanceTimersByTime(4000);
+    expect(refetch).toHaveBeenCalledTimes(2);
+    jest.useRealTimers();
   });
 });

@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { isConflictError } from '@/src/api/axiosErrors';
 import { LucidIcon } from '@/src/components/ui';
 import { Spinner } from '@/src/components/ui/Spinner';
 import { useAuthenticatedUser } from '@/src/hooks/authentication/useAuthenticatedUser';
@@ -26,6 +27,9 @@ import { SupportCampaignTitle } from './SupportCampaignTitle';
  * API: the form for a coach who has not sent yet, the confirmation once sent,
  * and a redirection to the dashboard outside the campaign.
  */
+/** Delay before reading the state again after a 409 (send in progress) */
+const CONFLICT_RECHECK_DELAY_MS = 4000;
+
 export function SupportCampaign() {
   const router = useRouter();
   const isDesktop = useIsDesktop();
@@ -34,6 +38,9 @@ export function SupportCampaign() {
   const [sendSupportCampaign, { isLoading: isSending }] =
     useSendSupportCampaignMutation();
   const [hasFailed, setHasFailed] = useState(false);
+  const recheckTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(recheckTimer.current), []);
 
   const shouldLeave = isError || data?.status === 'inactive';
 
@@ -51,11 +58,19 @@ export function SupportCampaign() {
       const result = await sendSupportCampaign(params).unwrap();
       // Nothing went out: the campaign is not used up, the coach can retry
       setHasFailed(result.sent.length === 0);
-    } catch {
+    } catch (error) {
       // The send may have gone through anyway (another tab, a 409, a lost
       // response): read the state again, the page shows the confirmation if so
       setHasFailed(true);
       void refetch();
+      if (isConflictError(error)) {
+        // Another send of this coach may still be running: read again once
+        // it has had time to finish
+        recheckTimer.current = setTimeout(
+          () => void refetch(),
+          CONFLICT_RECHECK_DELAY_MS
+        );
+      }
     }
   };
 

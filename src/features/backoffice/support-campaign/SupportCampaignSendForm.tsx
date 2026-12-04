@@ -182,12 +182,7 @@ export function SupportCampaignSendForm({
             « {'{prénom}'} » est remplacé par le prénom de chaque personne, qui
             reçoit le message dans une conversation rien qu&apos;avec vous. Vos
             échanges suivent la{' '}
-            <SimpleLink
-              href={CHARTER_PATH}
-              isExternal
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <SimpleLink href={CHARTER_PATH} target="_blank">
               charte éthique d&apos;Entourage Pro
             </SimpleLink>
             .
