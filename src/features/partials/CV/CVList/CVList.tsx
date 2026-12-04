@@ -34,8 +34,8 @@ const NoCVInThisArea = () => {
   return (
     <StyledCenteredItalicP>
       Entourage Pro se déploie dans les régions de Paris, de Lille, de Lyon, de
-      Rennes et de Lorient. Vous ne trouvez pas de candidats Entourage Pro dans
-      votre région&nbsp;? Contactez-nous à{' '}
+      Rennes, de Lorient et de Bordeaux. Vous ne trouvez pas de candidats
+      Entourage Pro dans votre région&nbsp;? Contactez-nous à{' '}
       <StyledPrimaryLink
         isExternal
         target="_blank"
