@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.31.0](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.30.1...v2.31.0) (2026-12-07)
+
+
+### Features
+
+* **cv:** add Bordeaux to the regions listed when no candidate is found ([#942](https://github.com/ReseauEntourage/entourage-job-front/issues/942)) ([0616e9b](https://github.com/ReseauEntourage/entourage-job-front/commit/0616e9bfd12a5edfcb591154612441e7d4cbd9d0))
+
+
+### Bug Fixes
+
+* **deps:** override minimatch and glob to patched versions ([#945](https://github.com/ReseauEntourage/entourage-job-front/issues/945)) ([8fd2782](https://github.com/ReseauEntourage/entourage-job-front/commit/8fd2782cd8b1894a306b0d84facc95ceaf329753))
+
 ## [2.30.1](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.30.0...v2.30.1) (2026-12-03)
 
 
