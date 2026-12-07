@@ -30,6 +30,7 @@ import { DashboardMessagingConversation } from './DashboardMessagingConversation
 import { DashboardNextSteps } from './DashboardNextSteps/DashboardNextSteps';
 import { DashboardProfileCard } from './DashboardProfileCard';
 import { DashboardRecommendationsCard } from './DashboardRecommendationsCard';
+import { DashboardSupportCampaignBanner } from './DashboardSupportCampaignBanner';
 import { DashboardToolboxCard } from './DashboardToolboxCard';
 
 export const Dashboard = () => {
@@ -137,6 +138,7 @@ export const Dashboard = () => {
           <StyledDashboardTitleContainer>
             <H1 title="Bienvenue sur votre tableau de bord" color="black" />
             {isNormalUser && !isCompanyAdmin && <DashboardAlertWhatsapp />}
+            {isCoach && <DashboardSupportCampaignBanner />}
           </StyledDashboardTitleContainer>
           <StyledBackofficeGrid>
             <StyledDashboardLeftColumn>
@@ -158,6 +160,7 @@ export const Dashboard = () => {
         <StyledDashboardTitleContainer>
           <H1 title="Bienvenue sur votre tableau de bord" color="black" />
           {isNormalUser && <DashboardAlertWhatsapp />}
+          {isCoach && <DashboardSupportCampaignBanner />}
         </StyledDashboardTitleContainer>
         <StyledBackofficeGrid className="mobile">
           <StyledDashboardRightColumn className="mobile">

@@ -78,3 +78,11 @@ export const Coach = {
     achievements: [],
   },
 } satisfies Story;
+
+/** Selectable variant (send page of the year-end support campaign) */
+export const CandidateSelectable = {
+  args: {
+    ...Candidate.args,
+    selection: { selected: true, onToggle: () => {} },
+  },
+} satisfies Story;
