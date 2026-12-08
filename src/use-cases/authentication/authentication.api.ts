@@ -1,9 +1,11 @@
 import { Api } from '@/src/api';
 import {
+  getRetryAfterSeconds,
   isEmailAlreadyVerifiedError,
   isEmailUnverifiedError,
   isOtpExpiredError,
   isTokenExpiredError,
+  isTooManyRequests,
 } from '@/src/api/axiosErrors';
 import {
   PostAuthSendVerifyEmailParams,
@@ -23,6 +25,7 @@ import { slice } from './authentication.slice';
 const {
   loginSucceeded,
   loginFailed,
+  loginRateLimited,
   logoutSucceeded,
   verifyEmailTokenFailed,
   verifyOtpFailed,
@@ -47,7 +50,7 @@ export const authenticationApi = api.injectEndpoints({
       { accessToken: string },
       { email: string; password: string }
     >({
-      queryFn: async ({ email, password }) => {
+      queryFn: async ({ email, password }, { dispatch }) => {
         try {
           const response = await Api.postAuthLogin({
             email: email.toLowerCase(),
@@ -55,11 +58,14 @@ export const authenticationApi = api.injectEndpoints({
           });
           return { data: { accessToken: response.data.token } };
         } catch (error) {
-          // The original saga had two independent `if` statements (not
-          // `if`/`else if`): a `isTooManyRequests` 429 always fell through
-          // to the unconditional second check and got overwritten, so
-          // `'RATE_LIMIT'` could never actually be the final `loginError` —
-          // preserved here as-is rather than silently "fixed" mid-migration.
+          if (isTooManyRequests(error)) {
+            dispatch(
+              loginRateLimited({
+                retryAfterSeconds: getRetryAfterSeconds(error),
+              })
+            );
+            return { error: 'RATE_LIMIT' as LoginError };
+          }
           const loginError: LoginError = isEmailUnverifiedError(error)
             ? 'UNVERIFIED_EMAIL'
             : 'INVALID_CREDENTIALS';

@@ -76,7 +76,7 @@ describe('useLogin', () => {
     [
       [
         'RATE_LIMIT',
-        'Trop de tentatives infructueuses.\nVeuillez ressayer dans 1 minute.',
+        'Trop de tentatives. Veuillez réessayer dans 1 minute.\nVous avez oublié votre mot de passe ? Le réinitialiser débloque la connexion tout de suite.',
       ],
       [
         'INVALID_CREDENTIALS',
@@ -93,6 +93,20 @@ describe('useLogin', () => {
       });
       expect(result.current.loginErrorMessage).toBe(message);
     });
+  });
+
+  it('shows the real delay of a blocked login, rounded up to the minute', () => {
+    const store = createTestStore();
+    store.dispatch(
+      authenticationActions.loginRateLimited({ retryAfterSeconds: 14 * 60 + 1 })
+    );
+    store.dispatch(authenticationActions.loginFailed({ error: 'RATE_LIMIT' }));
+    const { result } = renderHook(() => useLogin(), {
+      wrapper: wrapper(store),
+    });
+    expect(result.current.loginErrorMessage).toMatch(
+      /^Trop de tentatives\. Veuillez réessayer dans 15 minutes\./
+    );
   });
 
   it('offers to resend the verification email for an unverified account', () => {
@@ -312,7 +326,10 @@ describe('Login', () => {
     });
 
     it('explains the rate limit on a 429', async () => {
-      mockedApi.postAuthForgot.mockRejectedValue({ response: { status: 429 } });
+      mockedApi.postAuthForgot.mockRejectedValue({
+        isAxiosError: true,
+        response: { status: 429, headers: { 'retry-after': '60' } },
+      });
       const composers = openForgotten();
       const setError = jest.fn();
       await composers[0](jest.fn(), jest.fn(), jest.fn()).props.onSubmit(
@@ -320,7 +337,7 @@ describe('Login', () => {
         setError
       );
       expect(setError).toHaveBeenCalledWith(
-        'Trop de tentatives infructueuses.\nVeuillez ressayer dans 1 minute.'
+        'Trop de tentatives. Veuillez réessayer dans 1 minute.'
       );
     });
 

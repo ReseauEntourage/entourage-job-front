@@ -9,6 +9,8 @@ import {
 interface State {
   accessToken: string | null;
   loginError: LoginError | null;
+  // Seconds before a blocked login may be retried (Retry-After-account)
+  loginRetryAfterSeconds: number | null;
   verifyEmailTokenError: VerifyEmailTokenErrorType | null;
   verifyOtpError: VerifyOtpErrorType | null;
   // Deliberately a plain slice flag, not the `logout` mutation's own RTK
@@ -23,6 +25,7 @@ interface State {
 const initialState: State = {
   accessToken: null,
   loginError: null,
+  loginRetryAfterSeconds: null,
   verifyEmailTokenError: null,
   verifyOtpError: null,
   isLogoutSucceeded: false,
@@ -35,9 +38,16 @@ export const slice = createSlice({
     loginSucceeded(state, action: PayloadAction<{ accessToken: string }>) {
       state.accessToken = action.payload.accessToken;
       state.loginError = null;
+      state.loginRetryAfterSeconds = null;
     },
     loginFailed(state, action: PayloadAction<{ error: LoginError }>) {
       state.loginError = action.payload.error;
+    },
+    loginRateLimited(
+      state,
+      action: PayloadAction<{ retryAfterSeconds: number | null }>
+    ) {
+      state.loginRetryAfterSeconds = action.payload.retryAfterSeconds;
     },
     logoutSucceeded(state) {
       state.accessToken = null;

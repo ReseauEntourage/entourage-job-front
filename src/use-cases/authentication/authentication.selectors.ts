@@ -50,6 +50,10 @@ export function selectLoginError(state: RootState) {
   return state.authentication.loginError;
 }
 
+export function selectLoginRetryAfterSeconds(state: RootState) {
+  return state.authentication.loginRetryAfterSeconds;
+}
+
 export const logoutSelectors = {
   selectIsLogoutIdle: (state: RootState) =>
     !state.authentication.isLogoutSucceeded,

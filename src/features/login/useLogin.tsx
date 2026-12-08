@@ -1,11 +1,25 @@
 import { useRouter } from 'next/router';
 import React, { ReactNode, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { selectLoginError } from '@/src/use-cases/authentication';
+import {
+  selectLoginError,
+  selectLoginRetryAfterSeconds,
+} from '@/src/use-cases/authentication';
 import { selectCurrentUser } from '@/src/use-cases/current-user';
 import { getDefaultUrl } from '@/src/utils/Redirects';
 import { SendVerifyEmailButton } from '../../components/verify-email/SendVerifyEmailButton';
 import { StyledErrorMessage } from '../forms/FormFooter/FormFooter.styles';
+
+export const RESET_UNBLOCKS_LOGIN_MESSAGE =
+  'Vous avez oublié votre mot de passe ? Le réinitialiser débloque la connexion tout de suite.';
+
+/** The real delay, rounded up to the minute; 1 minute when unknown */
+export function getRateLimitErrorMessage(retryAfterSeconds: number | null) {
+  const minutes = Math.max(1, Math.ceil((retryAfterSeconds ?? 60) / 60));
+  return `Trop de tentatives. Veuillez réessayer dans ${minutes} minute${
+    minutes > 1 ? 's' : ''
+  }.`;
+}
 
 export function useLogin() {
   const user = useSelector(selectCurrentUser);
@@ -17,9 +31,9 @@ export function useLogin() {
   const [email, setEmail] = useState<string | undefined>(undefined);
 
   const loginError = useSelector(selectLoginError);
+  const retryAfterSeconds = useSelector(selectLoginRetryAfterSeconds);
 
-  const rateLimitErrorMessage =
-    'Trop de tentatives infructueuses.\nVeuillez ressayer dans 1 minute.';
+  const rateLimitErrorMessage = getRateLimitErrorMessage(retryAfterSeconds);
 
   const loginErrorMessage: ReactNode | undefined = useMemo<
     ReactNode | undefined
@@ -29,7 +43,7 @@ export function useLogin() {
     }
 
     if (loginError === 'RATE_LIMIT') {
-      return rateLimitErrorMessage;
+      return `${rateLimitErrorMessage}\n${RESET_UNBLOCKS_LOGIN_MESSAGE}`;
     }
     if (loginError === 'UNVERIFIED_EMAIL') {
       return (
@@ -48,7 +62,7 @@ export function useLogin() {
     }
 
     return 'Une erreur est survenue';
-  }, [email, loginError]);
+  }, [email, loginError, rateLimitErrorMessage]);
 
   useEffect(() => {
     let finalPath: string | undefined;
