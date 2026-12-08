@@ -127,8 +127,7 @@ export const PasswordCriterias = ({
               )}
               <li>
                 Une phrase facile à retenir, comme « {policy.examplePassphrase}{' '}
-                », fonctionne bien. Inventez la vôtre : l&apos;exemple lui-même
-                est refusé.
+                », fonctionne bien.
               </li>
             </StyledPasswordTips>
           )}
