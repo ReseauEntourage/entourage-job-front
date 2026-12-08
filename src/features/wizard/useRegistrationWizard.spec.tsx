@@ -289,10 +289,10 @@ describe('useRegistrationWizard', () => {
   });
 
   describe('account creation errors', () => {
-    const submitWith = (status: number) => {
+    const submitWith = (status: number, message?: string) => {
       mockedApi.postUserRegistration.mockRejectedValue({
         isAxiosError: true,
-        response: { status },
+        response: { status, data: message ? { message } : undefined },
       });
       const utils = setup({
         selectedFlow: RegistrationFlow.CANDIDATE,
@@ -330,6 +330,20 @@ describe('useRegistrationWizard', () => {
 
     it('does not notify for a duplicate email (shown inline)', async () => {
       const { store, dispatched } = submitWith(409);
+      await act(async () => {
+        store.dispatch(registrationActions.createUserRequested());
+        await flushPromises();
+      });
+
+      expect(
+        dispatched.filter(
+          (a) => a.type === notificationsActions.addNotification({} as any).type
+        )
+      ).toHaveLength(0);
+    });
+
+    it('does not notify for a refused password (shown under the field)', async () => {
+      const { store, dispatched } = submitWith(400, 'PASSWORD_BREACHED');
       await act(async () => {
         store.dispatch(registrationActions.createUserRequested());
         await flushPromises();
