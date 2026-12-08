@@ -110,7 +110,10 @@ describe('ProfileChangePassword', () => {
     const consoleError = jest
       .spyOn(console, 'error')
       .mockImplementation(() => {});
-    mockedApi.putUserChangePwd.mockRejectedValue(new Error('401'));
+    mockedApi.putUserChangePwd.mockRejectedValue({
+      isAxiosError: true,
+      response: { status: 401 },
+    });
     const { store } = renderWithProviders(<ProfileChangePassword />);
     // The card starts collapsed: open it so the form mounts.
     fireEvent.click(screen.getByRole('button'));
