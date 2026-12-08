@@ -91,6 +91,9 @@ describe('PasswordPolicyTextInput', () => {
 
         expect(onSubmit).not.toHaveBeenCalled();
         expect(screen.getByText(message)).toBeVisible();
+        const alert = screen.getByRole('alert');
+        expect(alert).toHaveTextContent(message);
+        expect(alert.querySelector('svg')).not.toBeNull();
       });
     });
 

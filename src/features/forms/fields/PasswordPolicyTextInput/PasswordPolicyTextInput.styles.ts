@@ -21,3 +21,17 @@ export const StyledBreachedAlert = styled.div`
     font-weight: 600;
   }
 `;
+
+// Rule error under the field: alert icon then the message, as in the mockup
+export const StyledPasswordError = styled.p`
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: ${COLORS.darkOrange};
+  font-size: ${sizesPx.desktop.small}px;
+  line-height: 1.5;
+  > svg {
+    flex: none;
+    margin-top: 2px;
+  }
+`;

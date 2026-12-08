@@ -12,13 +12,17 @@ import {
   BREACHED_PASSWORD_MESSAGE,
   usePasswordPolicy,
 } from '@/src/features/password-policy';
-import { StyledBreachedAlert } from './PasswordPolicyTextInput.styles';
+import {
+  StyledBreachedAlert,
+  StyledPasswordError,
+} from './PasswordPolicyTextInput.styles';
 
 type PasswordPolicyTextInputProps = ComponentProps<typeof TextInput>;
 
 /**
  * A new-password field: progress line in the frame, then the guide and the
- * advice, then the error. A leaked password gets its own alert block.
+ * advice, then the error, preceded by an alert icon. A leaked password gets
+ * its own alert block.
  */
 export const PasswordPolicyTextInput = (
   props: PasswordPolicyTextInputProps
@@ -41,13 +45,24 @@ export const PasswordPolicyTextInput = (
   return (
     <TextInput
       {...props}
-      error={isBreached ? undefined : error}
+      // The error is rendered below, with its icon
+      error={undefined}
       describedBy={guideId}
       frameColor={frameColor}
       inputAddon={<PasswordMeter value={password} />}
       afterInput={
         <>
           <PasswordCriterias value={password} guideId={guideId} />
+          {error?.message && !isBreached && (
+            <StyledPasswordError role="alert">
+              <LucidIcon
+                name="CircleExclamationPoint"
+                size={16}
+                color={COLORS.darkOrange}
+              />
+              <span>{error.message}</span>
+            </StyledPasswordError>
+          )}
           {isBreached && (
             <StyledBreachedAlert role="alert">
               <LucidIcon
