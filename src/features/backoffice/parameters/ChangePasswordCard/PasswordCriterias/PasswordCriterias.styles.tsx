@@ -34,6 +34,19 @@ export const StyledPasswordGuide = styled.p<{ $color: string }>`
   }
 `;
 
+// Read by screen readers only: announces the changes of state of the guide
+export const StyledPasswordAnnouncement = styled.span`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+`;
+
 export const StyledPasswordTipsToggle = styled.button`
   align-self: flex-start;
   background: none;

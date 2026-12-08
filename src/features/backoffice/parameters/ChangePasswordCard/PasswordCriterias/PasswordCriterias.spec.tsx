@@ -44,20 +44,24 @@ describe('PasswordCriterias', () => {
         await screen.findByText(
           "Au moins 12 caractères, sans majuscule ni chiffre obligatoires : une phrase de quelques mots, c'est parfait."
         )
-      ).toHaveAttribute('aria-live', 'polite');
+      ).toBeVisible();
     });
 
-    it('counts the remaining characters', async () => {
-      render(<PasswordCriterias value="mon chat" />);
+    it('counts the remaining characters without announcing each keystroke', async () => {
+      const { container } = render(<PasswordCriterias value="mon chat" />);
       expect(await screen.findByText('Encore 4 caractères…')).toBeVisible();
+      expect(container.querySelector('[aria-live]')).toBeEmptyDOMElement();
     });
 
-    it('says nothing once the length is reached', async () => {
+    it('announces only that the length is reached, with no visible message', async () => {
       const { container } = render(
         <PasswordCriterias value="mon chat aime le soleil" />
       );
       await screen.findByText('Conseils pour un bon mot de passe');
-      expect(container.querySelector('[aria-live]')).toBeEmptyDOMElement();
+      expect(container.querySelector('[aria-live]')).toHaveTextContent(
+        'Longueur suffisante : 12 caractères atteints.'
+      );
+      expect(container.querySelectorAll('[aria-live]')).toHaveLength(1);
     });
 
     it('warns above the maximum length', async () => {

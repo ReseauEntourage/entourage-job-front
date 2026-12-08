@@ -6,6 +6,7 @@ import {
   usePasswordPolicy,
 } from '@/src/features/password-policy';
 import {
+  StyledPasswordAnnouncement,
   StyledPasswordCriterias,
   StyledPasswordGuide,
   StyledPasswordMeter,
@@ -63,6 +64,28 @@ function getGuide(value: string, policy: PasswordPolicy | null) {
   return { text: '', color: COLORS.mediumGreen };
 }
 
+/**
+ * What screen readers hear while typing: only the changes of state (length
+ * reached, too long), never the countdown of each keystroke. The visible
+ * guide stays linked to the field by aria-describedby.
+ */
+export function getPasswordAnnouncement(
+  value: string,
+  policy: PasswordPolicy | null
+) {
+  if (!policy) {
+    return '';
+  }
+  const length = passwordLength(value);
+  if (length > policy.maxLength) {
+    return `Trop long : ${policy.maxLength} caractères au maximum.`;
+  }
+  if (length >= policy.minLength) {
+    return `Longueur suffisante : ${policy.minLength} caractères atteints.`;
+  }
+  return '';
+}
+
 /** Progress line under the field; nothing while the rule is unavailable */
 export const PasswordMeter = ({ value }: { value: string }) => {
   const { policy } = usePasswordPolicy();
@@ -82,7 +105,8 @@ export const PasswordMeter = ({ value }: { value: string }) => {
 };
 
 /**
- * The sentence that follows the typing (announced by screen readers) and the
+ * The sentence that follows the typing, its announcement for screen readers
+ * (changes of state only) and the
  * foldable advice, read from the rule served by the API.
  */
 export const PasswordCriterias = ({
@@ -99,9 +123,12 @@ export const PasswordCriterias = ({
 
   return (
     <StyledPasswordCriterias>
-      <StyledPasswordGuide id={guideId} aria-live="polite" $color={guide.color}>
+      <StyledPasswordGuide id={guideId} $color={guide.color}>
         {guide.text}
       </StyledPasswordGuide>
+      <StyledPasswordAnnouncement aria-live="polite">
+        {getPasswordAnnouncement(value, policy)}
+      </StyledPasswordAnnouncement>
       {policy && (
         <>
           <StyledPasswordTipsToggle
