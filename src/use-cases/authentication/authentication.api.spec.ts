@@ -120,6 +120,9 @@ describe('authentication api', () => {
 
       expect(store.getState().authentication.loginError).toBe('RATE_LIMIT');
       expect(store.getState().authentication.loginRetryAfterSeconds).toBe(900);
+      expect(store.getState().authentication.isLoginBlockedForAccount).toBe(
+        true
+      );
     });
 
     it('falls back on Retry-After for another limit', async () => {
@@ -135,6 +138,9 @@ describe('authentication api', () => {
       await flushPromises();
 
       expect(store.getState().authentication.loginRetryAfterSeconds).toBe(30);
+      expect(store.getState().authentication.isLoginBlockedForAccount).toBe(
+        false
+      );
     });
   });
 

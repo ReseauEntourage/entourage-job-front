@@ -1,6 +1,7 @@
 import { Api } from '@/src/api';
 import {
   getRetryAfterSeconds,
+  isAccountRateLimit,
   isEmailAlreadyVerifiedError,
   isEmailUnverifiedError,
   isOtpExpiredError,
@@ -62,6 +63,7 @@ export const authenticationApi = api.injectEndpoints({
             dispatch(
               loginRateLimited({
                 retryAfterSeconds: getRetryAfterSeconds(error),
+                isAccountLimit: isAccountRateLimit(error),
               })
             );
             return { error: 'RATE_LIMIT' as LoginError };

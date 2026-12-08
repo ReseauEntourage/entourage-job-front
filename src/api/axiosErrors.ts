@@ -31,6 +31,15 @@ export function getRetryAfterSeconds(error: unknown): number | null {
   return Number.isFinite(seconds) && seconds > 0 ? seconds : null;
 }
 
+/** A 429 of the per-account login limit (not the per-IP limit) */
+export function isAccountRateLimit(error: unknown) {
+  if (!isAxiosError(error)) {
+    return false;
+  }
+  const headers = (error.response?.headers || {}) as Record<string, unknown>;
+  return headers['retry-after-account'] !== undefined;
+}
+
 export function isEmailUnverifiedError(error: unknown) {
   return (
     isAxiosError(error) &&

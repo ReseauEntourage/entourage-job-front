@@ -74,10 +74,7 @@ describe('useLogin', () => {
 
   (
     [
-      [
-        'RATE_LIMIT',
-        'Trop de tentatives. Veuillez réessayer dans 1 minute.\nVous avez oublié votre mot de passe ? Le réinitialiser débloque la connexion tout de suite.',
-      ],
+      ['RATE_LIMIT', 'Trop de tentatives. Veuillez réessayer dans 1 minute.'],
       [
         'INVALID_CREDENTIALS',
         'Erreur de connexion. Identifiant ou mot de passe invalide.',
@@ -106,6 +103,23 @@ describe('useLogin', () => {
     });
     expect(result.current.loginErrorMessage).toMatch(
       /^Trop de tentatives\. Veuillez réessayer dans 15 minutes\./
+    );
+  });
+
+  it('offers a reset only when the account itself is blocked', () => {
+    const store = createTestStore();
+    store.dispatch(
+      authenticationActions.loginRateLimited({
+        retryAfterSeconds: 900,
+        isAccountLimit: true,
+      })
+    );
+    store.dispatch(authenticationActions.loginFailed({ error: 'RATE_LIMIT' }));
+    const { result } = renderHook(() => useLogin(), {
+      wrapper: wrapper(store),
+    });
+    expect(result.current.loginErrorMessage).toBe(
+      'Trop de tentatives. Veuillez réessayer dans 15 minutes.\nVous avez oublié votre mot de passe ? Le réinitialiser débloque la connexion tout de suite.'
     );
   });
 

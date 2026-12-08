@@ -11,6 +11,8 @@ interface State {
   loginError: LoginError | null;
   // Seconds before a blocked login may be retried (Retry-After-account)
   loginRetryAfterSeconds: number | null;
+  // The block comes from the per-account limit, which a reset lifts
+  isLoginBlockedForAccount: boolean;
   verifyEmailTokenError: VerifyEmailTokenErrorType | null;
   verifyOtpError: VerifyOtpErrorType | null;
   // Deliberately a plain slice flag, not the `logout` mutation's own RTK
@@ -26,6 +28,7 @@ const initialState: State = {
   accessToken: null,
   loginError: null,
   loginRetryAfterSeconds: null,
+  isLoginBlockedForAccount: false,
   verifyEmailTokenError: null,
   verifyOtpError: null,
   isLogoutSucceeded: false,
@@ -39,15 +42,20 @@ export const slice = createSlice({
       state.accessToken = action.payload.accessToken;
       state.loginError = null;
       state.loginRetryAfterSeconds = null;
+      state.isLoginBlockedForAccount = false;
     },
     loginFailed(state, action: PayloadAction<{ error: LoginError }>) {
       state.loginError = action.payload.error;
     },
     loginRateLimited(
       state,
-      action: PayloadAction<{ retryAfterSeconds: number | null }>
+      action: PayloadAction<{
+        retryAfterSeconds: number | null;
+        isAccountLimit?: boolean;
+      }>
     ) {
       state.loginRetryAfterSeconds = action.payload.retryAfterSeconds;
+      state.isLoginBlockedForAccount = !!action.payload.isAccountLimit;
     },
     logoutSucceeded(state) {
       state.accessToken = null;

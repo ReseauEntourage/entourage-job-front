@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import React, { ReactNode, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import {
+  selectIsLoginBlockedForAccount,
   selectLoginError,
   selectLoginRetryAfterSeconds,
 } from '@/src/use-cases/authentication';
@@ -32,6 +33,7 @@ export function useLogin() {
 
   const loginError = useSelector(selectLoginError);
   const retryAfterSeconds = useSelector(selectLoginRetryAfterSeconds);
+  const isBlockedForAccount = useSelector(selectIsLoginBlockedForAccount);
 
   const rateLimitErrorMessage = getRateLimitErrorMessage(retryAfterSeconds);
 
@@ -43,7 +45,10 @@ export function useLogin() {
     }
 
     if (loginError === 'RATE_LIMIT') {
-      return `${rateLimitErrorMessage}\n${RESET_UNBLOCKS_LOGIN_MESSAGE}`;
+      // Only a reset lifts the per-account block, not the per-IP limit
+      return isBlockedForAccount
+        ? `${rateLimitErrorMessage}\n${RESET_UNBLOCKS_LOGIN_MESSAGE}`
+        : rateLimitErrorMessage;
     }
     if (loginError === 'UNVERIFIED_EMAIL') {
       return (
@@ -62,7 +67,7 @@ export function useLogin() {
     }
 
     return 'Une erreur est survenue';
-  }, [email, loginError, rateLimitErrorMessage]);
+  }, [email, loginError, rateLimitErrorMessage, isBlockedForAccount]);
 
   useEffect(() => {
     let finalPath: string | undefined;

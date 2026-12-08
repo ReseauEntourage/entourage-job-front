@@ -106,3 +106,7 @@ export const autologinSelectors = {
       )
     ),
 };
+
+export function selectIsLoginBlockedForAccount(state: RootState) {
+  return state.authentication.isLoginBlockedForAccount;
+}
