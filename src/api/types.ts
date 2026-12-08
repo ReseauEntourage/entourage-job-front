@@ -1334,3 +1334,12 @@ export type ReportConversationMessagesPage = {
   messages: Message[];
   nextCursor: string | null;
 };
+
+/** Password rule in force, served by GET /auth/password-policy */
+export interface PasswordPolicy {
+  minLength: number;
+  maxLength: number;
+  requiredCharacterTypes: string[];
+  rejectsBreachedPasswords: boolean;
+  examplePassphrase: string;
+}

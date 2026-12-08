@@ -249,6 +249,7 @@ const ROUTES: [string, string, Verb, string][] = [
   ],
   ['postAuthAutologin', 'o', 'post', '/auth/autologin'],
   ['postAuthForgot', 'o', 'post', '/auth/forgot'],
+  ['getAuthPasswordPolicy', '', 'get', '/auth/password-policy'],
   ['postResetUserToken', 'sso', 'post', '/auth/reset/{0}/{1}'],
   ['getCurrentIdentity', 'o', 'get', '/current'],
   ['getCurrentProfile', '', 'get', '/current/profile'],

@@ -1,4 +1,4 @@
-import { styled } from 'styled-components';
+import { css, styled } from 'styled-components';
 import { COLORS } from '@/src/constants/styles';
 import {
   commonInputContainerStyles,
@@ -29,8 +29,27 @@ export const StyledTextInputGroupForm = styled.div<{
   }
 `;
 
-export const StyledTextInputWrapper = styled.div`
+export const StyledTextInputWrapper = styled.div<{
+  $framed?: boolean;
+  $frameColor?: string;
+}>`
   position: relative;
+  ${({ $framed, $frameColor }) =>
+    $framed &&
+    css`
+      border: 2px solid ${$frameColor || COLORS.gray};
+      border-radius: 8px;
+      overflow: hidden;
+      &:focus-within {
+        border-color: ${$frameColor || COLORS.primaryBlue};
+      }
+      input,
+      input:hover,
+      input:focus {
+        border: 0;
+        border-radius: 0;
+      }
+    `}
 `;
 
 export const StyledEyeIconWrapper = styled.div`

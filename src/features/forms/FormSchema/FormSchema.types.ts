@@ -213,6 +213,9 @@ export interface FormFieldTextInput<
   min?: string;
   max?: string;
   renderErrorContent?: (error?: FieldError) => React.ReactNode;
+  // New password field: checked against the rule served by the API, with
+  // its progress line, guide and advice under the field
+  passwordPolicy?: boolean;
 }
 
 export interface FormFieldCheckBox<

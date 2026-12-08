@@ -25,6 +25,13 @@ interface TextInputProps extends CommonInputProps<string, HTMLInputElement> {
   style?: 'secondary';
   // Help text under the field, on the left of the counter
   hint?: ReactNode;
+  // Rendered inside the field frame, under the input (e.g. a progress line)
+  inputAddon?: ReactNode;
+  // Colour of the field frame when inputAddon is set
+  frameColor?: string;
+  // Rendered between the field and its error message
+  afterInput?: ReactNode;
+  describedBy?: string;
 }
 
 export function TextInput({
@@ -46,6 +53,10 @@ export function TextInput({
   error,
   errorContent,
   hint,
+  inputAddon,
+  frameColor,
+  afterInput,
+  describedBy,
   noMarginBottom = false,
 }: TextInputProps) {
   const [contextType, setContextType] = useState(type);
@@ -76,7 +87,7 @@ export function TextInput({
         ) : (
           <StyledInputLabel htmlFor={id}>{title}</StyledInputLabel>
         ))}
-      <StyledTextInputWrapper>
+      <StyledTextInputWrapper $framed={!!inputAddon} $frameColor={frameColor}>
         <input
           ref={inputRef}
           value={value || ''}
@@ -95,6 +106,7 @@ export function TextInput({
           // maxLength={maxLength}
           id={id}
           data-testid={id}
+          aria-describedby={describedBy}
         />
         {type === 'password' && (
           <StyledEyeIconWrapper>
@@ -113,7 +125,9 @@ export function TextInput({
             )}
           </StyledEyeIconWrapper>
         )}
+        {inputAddon}
       </StyledTextInputWrapper>
+      {afterInput}
       {shouldShowFooter && (
         <StyledAnnotations>
           {error && (
