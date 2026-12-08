@@ -138,6 +138,10 @@ describe('PasswordPolicyTextInput', () => {
     });
 
     expect(onSubmit).toHaveBeenCalled();
-    expect(screen.getByText(/Il sera vérifié à l'envoi\./)).toBeVisible();
+    expect(
+      screen.getByText(
+        'Choisissez un mot de passe long, par exemple une phrase de plusieurs mots.'
+      )
+    ).toBeVisible();
   });
 });

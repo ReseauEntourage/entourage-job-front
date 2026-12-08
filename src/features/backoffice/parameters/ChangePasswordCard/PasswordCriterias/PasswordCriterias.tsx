@@ -16,7 +16,7 @@ import {
 } from './PasswordCriterias.styles';
 
 export const GENERIC_PASSWORD_GUIDE =
-  "Choisissez un mot de passe long, par exemple une phrase de plusieurs mots. Il sera vérifié à l'envoi.";
+  'Choisissez un mot de passe long, par exemple une phrase de plusieurs mots.';
 
 const pluralize = (count: number, word: string) =>
   `${count} ${word}${count > 1 ? 's' : ''}`;
@@ -44,7 +44,7 @@ function getGuide(value: string, policy: PasswordPolicy | null) {
         ? ', sans majuscule ni chiffre obligatoires'
         : '';
     return {
-      text: `Au moins ${policy.minLength} caractères${noTypes} : une phrase de quelques mots, c'est parfait.`,
+      text: `Au moins ${policy.minLength} caractères${noTypes} : une phrase de quelques mots suffit.`,
       color: COLORS.darkGray,
     };
   }

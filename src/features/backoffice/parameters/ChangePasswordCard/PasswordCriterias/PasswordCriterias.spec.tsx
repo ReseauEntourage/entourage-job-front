@@ -42,7 +42,7 @@ describe('PasswordCriterias', () => {
       render(<PasswordCriterias value="" />);
       expect(
         await screen.findByText(
-          "Au moins 12 caractères, sans majuscule ni chiffre obligatoires : une phrase de quelques mots, c'est parfait."
+          'Au moins 12 caractères, sans majuscule ni chiffre obligatoires : une phrase de quelques mots suffit.'
         )
       ).toBeVisible();
     });
