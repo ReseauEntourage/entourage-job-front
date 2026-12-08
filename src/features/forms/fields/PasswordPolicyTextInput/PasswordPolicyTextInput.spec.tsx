@@ -25,7 +25,7 @@ const POLICY: PasswordPolicy = {
   maxLength: 128,
   requiredCharacterTypes: [],
   rejectsBreachedPasswords: true,
-  examplePassphrase: 'ensemble on ouvre des portes',
+  examplePassphrase: 'ensemble, on ouvre des portes',
 };
 
 const renderForm = () => {
@@ -75,7 +75,7 @@ describe('PasswordPolicyTextInput', () => {
         'Votre mot de passe doit contenir au moins 12 caractères.',
       ],
       [
-        '  Ensemble on ouvre des Portes',
+        '  Ensemble, on ouvre des Portes',
         "Cette phrase est l'exemple de l'aide : choisissez votre propre phrase.",
       ],
     ].forEach(([password, message]) => {

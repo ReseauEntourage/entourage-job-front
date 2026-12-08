@@ -22,7 +22,7 @@ const POLICY: PasswordPolicy = {
   maxLength: 128,
   requiredCharacterTypes: [],
   rejectsBreachedPasswords: true,
-  examplePassphrase: 'ensemble on ouvre des portes',
+  examplePassphrase: 'ensemble, on ouvre des portes',
 };
 
 describe('PasswordCriterias', () => {
@@ -80,7 +80,9 @@ describe('PasswordCriterias', () => {
       expect(toggle).toHaveTextContent('Masquer les conseils');
       expect(screen.getAllByRole('listitem')).toHaveLength(3);
       expect(
-        screen.getByText(/« ensemble on ouvre des portes »/)
+        screen.getByText(
+          'Utilisez, par exemple, une phrase facile à retenir comme : "ensemble, on ouvre des portes"'
+        )
       ).toBeVisible();
     });
 

@@ -21,7 +21,7 @@ export const POLICY: PasswordPolicy = {
   maxLength: 128,
   requiredCharacterTypes: [],
   rejectsBreachedPasswords: true,
-  examplePassphrase: 'ensemble on ouvre des portes',
+  examplePassphrase: 'ensemble, on ouvre des portes',
 };
 
 describe('passwordPolicy', () => {
@@ -48,11 +48,11 @@ describe('passwordPolicy', () => {
     });
 
     it('refuses the example whatever its case and spaces', () => {
-      expect(checkPassword('  Ensemble on  ouvre des Portes ', POLICY)).toBe(
+      expect(checkPassword('  Ensemble,  on  ouvre des Portes ', POLICY)).toBe(
         'PASSWORD_IS_EXAMPLE'
       );
       expect(
-        checkPassword('ensemble on ouvre des portes closes', POLICY)
+        checkPassword('ensemble, on ouvre des portes closes', POLICY)
       ).toBeNull();
     });
   });

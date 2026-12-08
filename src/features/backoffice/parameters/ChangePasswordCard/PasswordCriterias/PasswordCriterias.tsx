@@ -126,8 +126,8 @@ export const PasswordCriterias = ({
                 <li>Pas de mot de passe trop courant.</li>
               )}
               <li>
-                Une phrase facile à retenir, comme « {policy.examplePassphrase}{' '}
-                », fonctionne bien.
+                Utilisez, par exemple, une phrase facile à retenir comme :
+                &quot;{policy.examplePassphrase}&quot;
               </li>
             </StyledPasswordTips>
           )}
