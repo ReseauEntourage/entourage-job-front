@@ -1,5 +1,26 @@
 # Changelog
 
+## [2.32.0](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.31.0...v2.32.0) (2026-12-09)
+
+
+### Features
+
+* **password:** drop the example refusal sentence from the tips ([129606f](https://github.com/ReseauEntourage/entourage-job-front/commit/129606fda949ee0014e7ae7afb4f90b195257e29))
+* **password:** drop the optional types from the empty field guide ([7e88f7d](https://github.com/ReseauEntourage/entourage-job-front/commit/7e88f7d55d48ea64a4ad3b5ee2ee53fb14736ba5))
+* **password:** follow the password policy served by the API ([5c99163](https://github.com/ReseauEntourage/entourage-job-front/commit/5c9916310d5b024354ba37cb9d3fc416e9d5b212))
+* **password:** reword the example passphrase tip ([5c0d0a6](https://github.com/ReseauEntourage/entourage-job-front/commit/5c0d0a6c72389818fdb4d29d05649835656b7905))
+* **password:** show an alert icon before the password rule errors ([2cba362](https://github.com/ReseauEntourage/entourage-job-front/commit/2cba362da098d4e38f9d01ba33866407abcb51b0))
+* **password:** show the API password refusals under the field ([52f8a13](https://github.com/ReseauEntourage/entourage-job-front/commit/52f8a13973bc112f9e86a251a75b35f3fe62cf27))
+* **password:** simplify the guide sentences ([03be513](https://github.com/ReseauEntourage/entourage-job-front/commit/03be513a8213eb89c657467080dd129a7c1a67c9))
+
+
+### Bug Fixes
+
+* **login:** offer the reset hint only for a blocked account ([deea3a0](https://github.com/ReseauEntourage/entourage-job-front/commit/deea3a0dd1a0405fd3c3339ac5cf984f3d6e795b))
+* **login:** show the real delay of a blocked login ([2fdca5b](https://github.com/ReseauEntourage/entourage-job-front/commit/2fdca5bad1ac341aa3adae9aef2e425637e06a4f))
+* **password:** announce only the changes of state of the guide ([82f2f2e](https://github.com/ReseauEntourage/entourage-job-front/commit/82f2f2ecdcee0d669532f4c77011ab1803ea241b))
+* **registration:** skip the generic toast for a refused password ([b493674](https://github.com/ReseauEntourage/entourage-job-front/commit/b49367405acf12c8ca6f97f74fe11eb0aec67e6d))
+
 ## [2.31.0](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.30.1...v2.31.0) (2026-12-07)
 
 
