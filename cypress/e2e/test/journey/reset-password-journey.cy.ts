@@ -1,4 +1,8 @@
-import { interceptResetPassword } from '../../intercept/user/auth.req';
+import {
+  interceptPasswordPolicy,
+  interceptResetPassword,
+  TEST_PASSWORD_POLICY,
+} from '../../intercept/user/auth.req';
 import { buildTestPassword } from '../../../fixtures/src/user/buildTestPassword';
 import bootstrap from '../bootstrap';
 
@@ -76,6 +80,7 @@ describe('En tant que - Membre, je réinitialise mon mot de passe', () => {
 
   describe('Règles du mot de passe', () => {
     beforeEach(() => {
+      interceptPasswordPolicy();
       interceptResetToken(200);
       interceptResetPassword({ statusCode: 201, body: {} });
       navigateTo(`/reset/${USER_ID}/${RESET_TOKEN}`);
@@ -86,9 +91,9 @@ describe('En tant que - Membre, je réinitialise mon mot de passe', () => {
       typePasswords('abc');
       cy.get(SUBMIT_BUTTON).click();
 
-      cy.contains('Doit répondre aux critères de sécurité').should(
-        'be.visible'
-      );
+      cy.contains(
+        `Votre mot de passe doit contenir au moins ${TEST_PASSWORD_POLICY.minLength} caractères.`
+      ).should('be.visible');
       cy.get('@postResetPassword.all').should('have.length', 0);
     });
 

@@ -32,6 +32,7 @@ import {
   SelectListType,
 } from '@/src/components/ui/Inputs/SelectList';
 import { FilterConstant } from '@/src/constants/utils';
+import { validatePasswordAgainstPolicy } from '@/src/features/password-policy';
 import { getDateValueError } from '@/src/utils/DateInput';
 import { AnyCantFix } from '@/src/utils/Types';
 import {
@@ -47,6 +48,7 @@ import {
   mapFieldRules,
   Rule,
 } from '../FormSchema';
+import { PasswordPolicyTextInput } from './PasswordPolicyTextInput';
 
 interface GenericFieldProps<S extends FormSchema<AnyCantFix>> {
   formSchema: S;
@@ -104,6 +106,13 @@ export function GenericField<S extends FormSchema<AnyCantFix>>({
       ...rules,
       maxLines: () =>
         !isMaxLinesReached || 'Vous avez dépassé le nombre de lignes maximum',
+    };
+  }
+
+  if (isFormFieldTextInput(field) && field.passwordPolicy) {
+    rules = {
+      ...rules,
+      passwordPolicy: validatePasswordAgainstPolicy,
     };
   }
 
@@ -226,6 +235,9 @@ export function GenericField<S extends FormSchema<AnyCantFix>>({
   }
 
   if (field.component === 'text-input') {
+    if (field.passwordPolicy) {
+      return <PasswordPolicyTextInput {...commonProps} type={field.type} />;
+    }
     return (
       <TextInput
         {...commonProps}

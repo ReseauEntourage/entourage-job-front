@@ -8,8 +8,36 @@ export function isConflictError(error: unknown) {
   return isAxiosError(error) && error.response?.status === 409;
 }
 
+export function isUnauthorizedError(error: unknown) {
+  return isAxiosError(error) && error.response?.status === 401;
+}
+
 export function isTooManyRequests(error: unknown) {
   return isAxiosError(error) && error.response?.status === 429;
+}
+
+/**
+ * Seconds to wait before retrying a throttled request: the per-account
+ * login limit sends Retry-After-account, the other limits Retry-After.
+ */
+export function getRetryAfterSeconds(error: unknown): number | null {
+  if (!isAxiosError(error)) {
+    return null;
+  }
+  const headers = (error.response?.headers || {}) as Record<string, unknown>;
+  const seconds = Number(
+    headers['retry-after-account'] ?? headers['retry-after']
+  );
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : null;
+}
+
+/** A 429 of the per-account login limit (not the per-IP limit) */
+export function isAccountRateLimit(error: unknown) {
+  if (!isAxiosError(error)) {
+    return false;
+  }
+  const headers = (error.response?.headers || {}) as Record<string, unknown>;
+  return headers['retry-after-account'] !== undefined;
 }
 
 export function isEmailUnverifiedError(error: unknown) {

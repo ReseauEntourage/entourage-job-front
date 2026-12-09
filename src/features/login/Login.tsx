@@ -2,6 +2,7 @@ import Link from 'next/link';
 import React from 'react';
 import { useDispatch } from 'react-redux';
 import { Api } from '@/src/api';
+import { getRetryAfterSeconds, isTooManyRequests } from '@/src/api/axiosErrors';
 import { Card, SimpleLink, Text } from '@/src/components/ui';
 import { FormWithValidation } from '@/src/features/forms/FormWithValidation';
 import { formLogin } from '@/src/features/forms/schemas/formLogin';
@@ -11,11 +12,11 @@ import { StepperModal } from '@/src/features/modals/Modal/ModalGeneric/StepperMo
 import { SuccessModalContent } from '@/src/features/modals/SuccessModalContent';
 import { authenticationActions } from '@/src/use-cases/authentication';
 import { StyledLoginFooter } from './Login.styles';
-import { useLogin } from './useLogin';
+import { getRateLimitErrorMessage, useLogin } from './useLogin';
 
 export function Login() {
   const dispatch = useDispatch();
-  const { loginErrorMessage, rateLimitErrorMessage, setEmail } = useLogin();
+  const { loginErrorMessage, setEmail } = useLogin();
 
   return (
     <Card title="Connectez-vous à votre espace personnel">
@@ -52,12 +53,11 @@ export function Login() {
                                 return nextStep();
                               })
                               .catch((err) => {
-                                const errorMessage =
-                                  err &&
-                                  err.response &&
-                                  err.response.status === 429
-                                    ? rateLimitErrorMessage
-                                    : "L'adresse mail ne correspond à aucun utilisateur";
+                                const errorMessage = isTooManyRequests(err)
+                                  ? getRateLimitErrorMessage(
+                                      getRetryAfterSeconds(err)
+                                    )
+                                  : "L'adresse mail ne correspond à aucun utilisateur";
                                 setError(errorMessage);
                               });
                           }}

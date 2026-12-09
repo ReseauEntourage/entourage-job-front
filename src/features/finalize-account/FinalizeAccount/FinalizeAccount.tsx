@@ -12,6 +12,8 @@ import { Text } from '@/src/components/ui';
 import { Spinner } from '@/src/components/ui/Spinner';
 import { FormWithValidation } from '@/src/features/forms/FormWithValidation';
 import { formFinalizeAccount } from '@/src/features/forms/schemas/formFinalizeAccount';
+import { showPasswordPolicyApiError } from '@/src/features/password-policy';
+import { useResetForm } from '@/src/hooks/utils';
 import { AppDispatch, RootState } from '@/src/store/store';
 import {
   authenticationApi,
@@ -132,6 +134,7 @@ export const FinalizeAccount = () => {
   } = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const store = useStore<RootState>();
+  const [form] = useResetForm();
 
   const currentUser = useSelector(selectCurrentUser);
   const accessToken = useSelector(selectAccessToken);
@@ -185,6 +188,7 @@ export const FinalizeAccount = () => {
   return (
     <>
       <FormWithValidation
+        innerRef={form}
         submitText="Se connecter"
         formSchema={formFinalizeAccount}
         onSubmit={async ({ setPassword }, setError) => {
@@ -199,6 +203,14 @@ export const FinalizeAccount = () => {
               email = response.data;
               setFinalizedEmail(email);
             } catch (err) {
+              if (
+                showPasswordPolicyApiError(err, (message) =>
+                  form.current?.setFieldError('setPassword', message)
+                )
+              ) {
+                setError('');
+                return;
+              }
               if (isTokenExpiredError(err)) {
                 // Expired between page load and submit, or client clock ahead.
                 setIsLinkExpired(true);

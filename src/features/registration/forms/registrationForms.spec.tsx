@@ -220,9 +220,9 @@ describe('formRegistrationAccount', () => {
     expect(failures(formRegistrationAccount, 'email', 'ada@')).toHaveLength(1);
   });
 
-  it('requires a strong enough password', () => {
-    expect(failures(formRegistrationAccount, 'password', 'abc')).toHaveLength(
-      1
+  it('checks the password against the password policy', () => {
+    expect(field(formRegistrationAccount, 'password').passwordPolicy).toBe(
+      true
     );
     expect(
       failures(formRegistrationAccount, 'password', TEST_PASSWORD)
@@ -268,19 +268,18 @@ describe('formRegistrationRefererAccount', () => {
     ]);
   });
 
-  it('requires a strong password and a matching confirmation', () => {
-    const strong = TEST_PASSWORD;
+  it('checks the password against the policy and requires a matching confirmation', () => {
+    const password = TEST_PASSWORD;
 
-    expect(failures(schema, 'password', 'abc')).toHaveLength(1);
+    expect(field(schema, 'password').passwordPolicy).toBe(true);
+    expect(failures(schema, 'confirmPassword', password, { password })).toEqual(
+      []
+    );
     expect(
-      failures(schema, 'confirmPassword', strong, { password: strong })
-    ).toEqual([]);
-    expect(
-      failures(schema, 'confirmPassword', strong, { password: `${strong}x` })
+      failures(schema, 'confirmPassword', password, {
+        password: `${password}x`,
+      })
     ).toEqual(['Les deux mots de passe ne correspondent pas']);
-    expect(
-      failures(schema, 'confirmPassword', 'abc', { password: 'abc' })
-    ).toEqual(['Doit répondre aux critères ci-dessus']);
   });
 
   it('shows the organization name only when creating a new organization', () => {

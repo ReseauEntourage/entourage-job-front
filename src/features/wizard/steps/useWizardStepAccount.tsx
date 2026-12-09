@@ -5,6 +5,11 @@ import {
   FormWithValidation,
   FormWithValidationRef,
 } from '@/src/features/forms/FormWithValidation';
+import {
+  getLoadedPasswordPolicy,
+  getPasswordPolicyErrorMessage,
+  isPasswordPolicyError,
+} from '@/src/features/password-policy';
 import { RegistrationFlow } from '@/src/features/registration/flows/flows.types';
 import { formRegistrationAccount } from '@/src/features/registration/forms/formRegistrationAccount';
 import { WizardStep } from '@/src/features/wizard/shell/wizard.types';
@@ -37,6 +42,12 @@ export function useWizardStepAccount() {
       formRef.current?.setFieldError(
         'email',
         'Cette adresse email est déjà utilisée,'
+      );
+    }
+    if (isError && isPasswordPolicyError(error)) {
+      formRef.current?.setFieldError(
+        'password',
+        getPasswordPolicyErrorMessage(error, getLoadedPasswordPolicy())
       );
     }
   }, [isError, error]);

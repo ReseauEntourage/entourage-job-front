@@ -1,4 +1,3 @@
-import { passwordStrength } from 'check-password-strength';
 import React from 'react';
 import { isValidPhoneNumber } from 'react-phone-number-input/mobile';
 import { isEmail } from 'validator';
@@ -11,7 +10,6 @@ import {
 } from '@/src/constants/departements';
 import { COLORS } from '@/src/constants/styles';
 import { FilterConstant } from '@/src/constants/utils';
-import { PasswordCriterias } from '@/src/features/backoffice/parameters/ChangePasswordCard/PasswordCriterias';
 import {
   FormSchema,
   FormSchemaValidation,
@@ -166,13 +164,7 @@ export const formRegistrationRefererAccount: FormSchema<formRegistrationRefererA
         placeholder: 'Entrez votre mot de passe',
         isRequired: true,
         showLabel: true,
-        labelTooltip: <PasswordCriterias bare />,
-        rules: [
-          {
-            method: (fieldValue) => passwordStrength(fieldValue).id >= 2,
-            message: 'Doit répondre aux critères de sécurité',
-          },
-        ],
+        passwordPolicy: true,
       },
       {
         id: 'confirmPassword',
@@ -184,10 +176,6 @@ export const formRegistrationRefererAccount: FormSchema<formRegistrationRefererA
         isRequired: true,
         showLabel: true,
         rules: [
-          {
-            method: (fieldValue) => passwordStrength(fieldValue).id >= 2,
-            message: 'Doit répondre aux critères ci-dessus',
-          },
           {
             method: (fieldValue, fieldValues) =>
               fieldValues.password === fieldValue,

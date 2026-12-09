@@ -1,6 +1,3 @@
-import { passwordStrength } from 'check-password-strength';
-import React from 'react';
-import { PasswordCriterias } from '@/src/features/backoffice/parameters/ChangePasswordCard/PasswordCriterias';
 import { FormSchema } from '../FormSchema';
 
 export const formResetPassword: FormSchema<{
@@ -18,15 +15,7 @@ export const formResetPassword: FormSchema<{
       placeholder: 'Entrez votre nouveau mot de passe',
       isRequired: true,
       showLabel: true,
-      labelTooltip: <PasswordCriterias bare />,
-      rules: [
-        {
-          method: (fieldValue) => {
-            return passwordStrength(fieldValue).id >= 2;
-          },
-          message: 'Doit répondre aux critères de sécurité',
-        },
-      ],
+      passwordPolicy: true,
     },
     {
       id: 'confirmPassword',
@@ -38,10 +27,6 @@ export const formResetPassword: FormSchema<{
       isRequired: true,
       showLabel: true,
       rules: [
-        {
-          method: (fieldValue) => passwordStrength(fieldValue).id >= 2,
-          message: 'Doit répondre aux critères de sécurité',
-        },
         {
           method: (fieldValue, fieldValues) => {
             return fieldValues.newPassword === fieldValue;

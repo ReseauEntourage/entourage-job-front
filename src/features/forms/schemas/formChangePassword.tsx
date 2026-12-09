@@ -1,6 +1,3 @@
-import { passwordStrength } from 'check-password-strength';
-import React from 'react';
-import { PasswordCriterias } from '@/src/features/backoffice/parameters/ChangePasswordCard/PasswordCriterias';
 import { FormSchema } from '../FormSchema';
 
 export const formChangePassword: FormSchema<{
@@ -29,17 +26,13 @@ export const formChangePassword: FormSchema<{
       placeholder: 'Entrez votre nouveau mot de passe',
       isRequired: true,
       showLabel: true,
-      labelTooltip: <PasswordCriterias bare />,
+      passwordPolicy: true,
       rules: [
         {
           method: (fieldValue, fieldValues) =>
             !fieldValues.oldPassword || fieldValues.oldPassword !== fieldValue,
           message:
-            "Le nouveau mot de passe ne peux pas être le même que l'ancien",
-        },
-        {
-          method: (fieldValue) => passwordStrength(fieldValue).id >= 2,
-          message: 'Doit répondre aux critères de sécurité',
+            "Le nouveau mot de passe ne peut pas être le même que l'ancien",
         },
       ],
     },
@@ -53,10 +46,6 @@ export const formChangePassword: FormSchema<{
       isRequired: true,
       showLabel: true,
       rules: [
-        {
-          method: (fieldValue) => passwordStrength(fieldValue).id >= 2,
-          message: 'Doit répondre aux critères de sécurité',
-        },
         {
           method: (fieldValue, fieldValues) =>
             fieldValues.newPassword === fieldValue,

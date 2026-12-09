@@ -1,10 +1,8 @@
-import { passwordStrength } from 'check-password-strength';
 import React from 'react';
 import { isValidPhoneNumber } from 'react-phone-number-input/mobile';
 import { isEmail } from 'validator';
 import { SimpleLink } from '@/src/components/ui';
 import { Genders, GENDERS_FILTERS } from '@/src/constants/genders';
-import { PasswordCriterias } from '@/src/features/backoffice/parameters/ChangePasswordCard/PasswordCriterias';
 import { FormSchema } from '@/src/features/forms/FormSchema';
 import { EmailAlreadyUsedInlineLink } from '@/src/features/registration/forms/EmailAlreadyUsedHint';
 
@@ -109,13 +107,7 @@ export const formRegistrationAccount: FormSchema<{
       placeholder: 'Entrez un mot de passe',
       isRequired: true,
       showLabel: true,
-      labelTooltip: <PasswordCriterias bare />,
-      rules: [
-        {
-          method: (fieldValue) => passwordStrength(fieldValue).id >= 2,
-          message: 'Doit répondre aux critères de sécurité',
-        },
-      ],
+      passwordPolicy: true,
     },
     {
       id: 'optInNewsletter',

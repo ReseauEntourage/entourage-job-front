@@ -22,6 +22,7 @@ import {
   Organization,
   OrganizationDto,
   PostAuthAutologinParams,
+  PasswordPolicy,
   PostAuthFinalizeAccountParams,
   PostAuthSendFinalizeReferedUserParams,
   PostAuthSendVerifyEmailParams,
@@ -973,6 +974,10 @@ export class APIHandler {
 
   postAuthForgot(params: { email: string }): Promise<AxiosResponse> {
     return this.post('/auth/forgot', params);
+  }
+
+  getAuthPasswordPolicy(): Promise<AxiosResponse<PasswordPolicy>> {
+    return this.get('/auth/password-policy');
   }
 
   postResetUserToken(

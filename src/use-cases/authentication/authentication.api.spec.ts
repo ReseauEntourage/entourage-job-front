@@ -103,22 +103,43 @@ describe('authentication api', () => {
       );
     });
 
-    // `'RATE_LIMIT'` is a real member of the `LoginError` union but is
-    // structurally unreachable: the original saga had two independent `if`
-    // statements (not `if`/`else if`), so a 429 always fell through to the
-    // unconditional second check and got overwritten. Preserved as-is
-    // (see authentication.api.ts) rather than silently "fixed" mid-migration.
-    it('ends up with INVALID_CREDENTIALS (not RATE_LIMIT) for a 429 error', async () => {
+    it('ends up with RATE_LIMIT and the account delay for a 429 error', async () => {
       const store = createTestStore();
-      mockedApi.postAuthLogin.mockRejectedValue(buildAxiosError(429));
+      mockedApi.postAuthLogin.mockRejectedValue({
+        ...buildAxiosError(429),
+        response: {
+          status: 429,
+          headers: { 'retry-after-account': '900', 'retry-after': '30' },
+        },
+      });
 
       store.dispatch(
         actions.loginRequested({ email: 'user@example.com', password: 'pw' })
       );
       await flushPromises();
 
-      expect(store.getState().authentication.loginError).toBe(
-        'INVALID_CREDENTIALS'
+      expect(store.getState().authentication.loginError).toBe('RATE_LIMIT');
+      expect(store.getState().authentication.loginRetryAfterSeconds).toBe(900);
+      expect(store.getState().authentication.isLoginBlockedForAccount).toBe(
+        true
+      );
+    });
+
+    it('falls back on Retry-After for another limit', async () => {
+      const store = createTestStore();
+      mockedApi.postAuthLogin.mockRejectedValue({
+        ...buildAxiosError(429),
+        response: { status: 429, headers: { 'retry-after': '30' } },
+      });
+
+      store.dispatch(
+        actions.loginRequested({ email: 'user@example.com', password: 'pw' })
+      );
+      await flushPromises();
+
+      expect(store.getState().authentication.loginRetryAfterSeconds).toBe(30);
+      expect(store.getState().authentication.isLoginBlockedForAccount).toBe(
+        false
       );
     });
   });
