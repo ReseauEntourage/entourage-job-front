@@ -15,6 +15,8 @@ interface ImgUserProfileProps {
   size?: number;
   hasPicture: boolean;
   highlight?: boolean;
+  // Background of the initial when there is no picture
+  bgColor?: string;
 }
 
 export const ImgUserProfile = ({
@@ -22,6 +24,7 @@ export const ImgUserProfile = ({
   hasPicture,
   size = 40,
   highlight = false,
+  bgColor,
 }: ImgUserProfileProps) => {
   const [hash, setHash] = useState<number>(Date.now());
 
@@ -49,6 +52,7 @@ export const ImgUserProfile = ({
       placeholder={user.firstName}
       size={size}
       highlight={highlight}
+      bgColor={bgColor}
       alt={`photo de ${user.firstName}`}
       cover
     />

@@ -75,6 +75,10 @@ import {
   ReportTargetItem,
   ReportTargetsParams,
   ReportTargetType,
+  ZoneReferentAdmin,
+  ZoneReferentGroup,
+  ZoneReferentLine,
+  ZoneReferentUpdateDto,
 } from './types';
 
 export class APIHandler {
@@ -809,6 +813,27 @@ export class APIHandler {
   ): Promise<AxiosResponse<HelpGroupMessageRevisions>> {
     return this.get(
       `/admin/help-groups/${kind}/${encodeURIComponent(id)}/revisions`
+    );
+  }
+
+  getZoneReferents(): Promise<AxiosResponse<ZoneReferentLine[]>> {
+    return this.get('/zone-referents');
+  }
+
+  getZoneReferentAdmins(
+    search: string
+  ): Promise<AxiosResponse<ZoneReferentAdmin[]>> {
+    return this.get('/zone-referents/admins', { params: { search } });
+  }
+
+  putZoneReferent(
+    zone: AdminZone,
+    group: ZoneReferentGroup,
+    params: ZoneReferentUpdateDto
+  ): Promise<AxiosResponse<ZoneReferentLine>> {
+    return this.put(
+      `/zone-referents/${encodeURIComponent(zone)}/${group}`,
+      params
     );
   }
 

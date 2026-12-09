@@ -11,6 +11,8 @@ import { EditMemberModal } from '@/src/features/backoffice/admin/members/MemberD
 import { MemberTable } from '@/src/features/backoffice/admin/members/MemberTable';
 import { Member } from '@/src/features/backoffice/admin/members/MemberTable/Member';
 import { MemberColumn } from '@/src/features/backoffice/admin/members/MemberTable/Member/Member.types';
+import { ReferentAccountRefusedModal } from '@/src/features/backoffice/admin/referents/ReferentAccountRefusedModal';
+import { getReferentAccountError } from '@/src/features/backoffice/admin/referents/referents.utils';
 import { formDeleteUser } from '@/src/features/forms/schemas/formDeleteUser';
 import { openModal } from '@/src/features/modals/Modal';
 import { ModalEdit } from '@/src/features/modals/Modal/ModalGeneric/ModalEdit';
@@ -71,6 +73,18 @@ export function ParametersMemberTab({
         }
       } catch (err) {
         console.error(err);
+        const referentError = getReferentAccountError(err);
+        if (referentError) {
+          closeModal();
+          openModal(
+            <ReferentAccountRefusedModal
+              name={`${user.firstName} ${user.lastName}`}
+              assignments={referentError.assignments}
+              action="deletion"
+            />
+          );
+          return;
+        }
         dispatch(
           notificationsActions.addNotification({
             type: 'danger',
@@ -79,7 +93,7 @@ export function ParametersMemberTab({
         );
       }
     },
-    [memberId, replace, user.role, dispatch]
+    [memberId, replace, user.role, user.firstName, user.lastName, dispatch]
   );
 
   const memberColumns: MemberColumn[] = useMemo(() => {

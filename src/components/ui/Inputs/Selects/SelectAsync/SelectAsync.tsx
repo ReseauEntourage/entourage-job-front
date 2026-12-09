@@ -21,6 +21,8 @@ interface SelectAsyncProps<
   ) => void;
   isMulti?: boolean;
   openMenuOnClick?: boolean;
+  // Message of an empty result, from the typed text
+  noOptionsMessage?: (inputValue: string) => React.ReactNode;
 }
 
 export function SelectAsync<T extends FilterConstant | FilterConstant[]>({
@@ -38,6 +40,7 @@ export function SelectAsync<T extends FilterConstant | FilterConstant[]>({
   hidden = false,
   openMenuOnClick = true,
   showLabel = false,
+  noOptionsMessage,
 }: SelectAsyncProps<T>) {
   const [defaultOptions, setDefaultOptions] = useState<FilterConstant[]>();
   const [isLoading, setIsLoading] = useState(false);
@@ -111,8 +114,10 @@ export function SelectAsync<T extends FilterConstant | FilterConstant[]>({
             (showLabel ? placeholder : placeholder || title) ||
             'Sélectionnez dans la liste...'
           }
-          noOptionsMessage={() => {
-            return `Aucun résultat`;
+          noOptionsMessage={({ inputValue }) => {
+            return noOptionsMessage
+              ? noOptionsMessage(inputValue)
+              : `Aucun résultat`;
           }}
           loadingMessage={() => {
             return `Chargement...`;
