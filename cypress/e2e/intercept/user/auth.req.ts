@@ -17,6 +17,22 @@ export const interceptResetPassword = (data: object) => {
   cy.intercept('POST', '/auth/reset/*/*', data).as('postResetPassword');
 };
 
+// Same rule as the API (GET /auth/password-policy), which no test runs
+export const TEST_PASSWORD_POLICY = {
+  minLength: 12,
+  maxLength: 128,
+  requiredCharacterTypes: [] as string[],
+  rejectsBreachedPasswords: true,
+  examplePassphrase: 'ensemble, on ouvre des portes',
+};
+
+export const interceptPasswordPolicy = () => {
+  cy.intercept('GET', '/auth/password-policy', {
+    statusCode: 200,
+    body: TEST_PASSWORD_POLICY,
+  }).as('getPasswordPolicy');
+};
+
 export const interceptCurrentUser = (data: object) => {
   cy.intercept('GET', '/current', data).as('getCurrent');
 };
