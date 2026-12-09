@@ -139,7 +139,10 @@ describe("En tant que - Visiteur, je m'authentifie", () => {
       cy.get('[data-testid="form-confirm-form-lost-pwd"]').click();
 
       cy.wait('@postForgotPassword');
-      cy.contains('Trop de tentatives infructueuses.').should('be.visible');
+      // No Retry-After header: the delay defaults to one minute
+      cy.contains(
+        'Trop de tentatives. Veuillez réessayer dans 1 minute.'
+      ).should('be.visible');
     });
   });
 

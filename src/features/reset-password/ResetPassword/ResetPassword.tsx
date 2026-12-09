@@ -8,6 +8,8 @@ import { LucidIcon } from '@/src/components/ui/Icons/LucidIcon';
 import { COLORS } from '@/src/constants/styles';
 import { FormWithValidation } from '@/src/features/forms/FormWithValidation';
 import { formResetPassword } from '@/src/features/forms/schemas/formResetPassword';
+import { showPasswordPolicyApiError } from '@/src/features/password-policy';
+import { useResetForm } from '@/src/hooks/utils';
 import {
   StyledResetPasswordButtonContainer,
   StyledResetPasswordContainer,
@@ -27,6 +29,7 @@ export const ResetPassword = ({
   isCreation = false,
 }: ResetPasswordProps) => {
   const { push } = useRouter();
+  const [form] = useResetForm();
   return (
     <Layout
       title={`${
@@ -42,6 +45,7 @@ export const ResetPassword = ({
               } de mot de passe`}
             >
               <FormWithValidation
+                innerRef={form}
                 formSchema={formResetPassword}
                 onSubmit={async (
                   { newPassword, confirmPassword },
@@ -54,6 +58,14 @@ export const ResetPassword = ({
                     });
                     push(`/reset/success?isCreation=${isCreation}`);
                   } catch (err) {
+                    if (
+                      showPasswordPolicyApiError(err, (message) =>
+                        form.current?.setFieldError('newPassword', message)
+                      )
+                    ) {
+                      setError('');
+                      return;
+                    }
                     console.error(err);
                     setError('Une erreur est survenue');
                   }

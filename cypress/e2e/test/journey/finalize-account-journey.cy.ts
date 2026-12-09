@@ -2,6 +2,8 @@ import { interceptCurrentUserSubResources } from '../../intercept/current-user.r
 import {
   interceptCurrentUser,
   interceptLogin,
+  interceptPasswordPolicy,
+  TEST_PASSWORD_POLICY,
 } from '../../intercept/user/auth.req';
 import { buildCurrentUser } from '../../../fixtures/src/messaging/messagingBuilders';
 import { buildTestPassword } from '../../../fixtures/src/user/buildTestPassword';
@@ -120,6 +122,7 @@ describe('En tant que - Candidat orienté, je finalise mon compte', () => {
 
   describe('Règles du mot de passe', () => {
     beforeEach(() => {
+      interceptPasswordPolicy();
       interceptFinalizeAccount({
         statusCode: 201,
         body: 'candidat@example.com',
@@ -131,9 +134,9 @@ describe('En tant que - Candidat orienté, je finalise mon compte', () => {
       typePasswords('abc');
       cy.get(SUBMIT_BUTTON).click();
 
-      cy.contains('Doit répondre aux critères de sécurité').should(
-        'be.visible'
-      );
+      cy.contains(
+        `Votre mot de passe doit contenir au moins ${TEST_PASSWORD_POLICY.minLength} caractères.`
+      ).should('be.visible');
       cy.get('@postFinalizeAccount.all').should('have.length', 0);
     });
 

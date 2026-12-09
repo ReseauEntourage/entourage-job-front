@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
 
 import { Api } from '@/src/api';
+import { isUnauthorizedError } from '@/src/api/axiosErrors';
 import { Card } from '@/src/components/ui';
 import { FormWithValidation } from '@/src/features/forms/FormWithValidation';
 import { formChangePassword } from '@/src/features/forms/schemas/formChangePassword';
+import { showPasswordPolicyApiError } from '@/src/features/password-policy';
 import { useResetForm } from '@/src/hooks/utils';
 import { notificationsActions } from '@/src/use-cases/notifications';
 export const ChangePasswordCard = () => {
@@ -39,9 +41,21 @@ export const ChangePasswordCard = () => {
             setError('');
             setLoadingPassword(false);
           } catch (err) {
-            console.error(err);
-            setError("L'ancien mot de passe n'est pas valide");
             setLoadingPassword(false);
+            if (
+              showPasswordPolicyApiError(err, (message) =>
+                form.current?.setFieldError('newPassword', message)
+              )
+            ) {
+              setError('');
+              return;
+            }
+            console.error(err);
+            setError(
+              isUnauthorizedError(err)
+                ? "L'ancien mot de passe n'est pas valide"
+                : 'Une erreur est survenue'
+            );
           }
         }}
       />

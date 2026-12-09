@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { UserRoles } from '@/src/constants/users';
+import { isPasswordPolicyError } from '@/src/features/password-policy';
 import { RegistrationFlow } from '@/src/features/registration/flows/flows.types';
 import {
   WizardStep,
@@ -167,9 +168,14 @@ export function useRegistrationWizard(): UseRegistrationWizardReturn {
   }, [nextStep, shouldSkipStep, dispatch]);
 
   // Show error notification on failed account creation
-  // (DUPLICATE_EMAIL est affiché inline sous le champ email, voir useWizardStepAccount)
+  // (DUPLICATE_EMAIL et les refus PASSWORD_* sont affichés sous leur champ,
+  // voir useWizardStepAccount)
   useEffect(() => {
-    if (isCreateUserError && createUserError !== 'DUPLICATE_EMAIL') {
+    if (
+      isCreateUserError &&
+      createUserError !== 'DUPLICATE_EMAIL' &&
+      !isPasswordPolicyError(createUserError)
+    ) {
       dispatch(
         notificationsActions.addNotification({
           type: 'danger',

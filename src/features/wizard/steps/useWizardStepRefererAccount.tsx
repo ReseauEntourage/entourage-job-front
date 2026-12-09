@@ -8,6 +8,11 @@ import {
   FormWithValidationRef,
 } from '@/src/features/forms/FormWithValidation';
 import {
+  getLoadedPasswordPolicy,
+  getPasswordPolicyErrorMessage,
+  isPasswordPolicyError,
+} from '@/src/features/password-policy';
+import {
   formRegistrationRefererAccount,
   CREATE_NEW_ORGANIZATION_VALUE,
 } from '@/src/features/registration/forms/formRegistrationRefererAccount';
@@ -45,6 +50,12 @@ export function useWizardStepRefererAccount() {
       formRef.current?.setFieldError(
         'email',
         'Cette adresse email est déjà utilisée,'
+      );
+    }
+    if (isError && isPasswordPolicyError(error)) {
+      formRef.current?.setFieldError(
+        'password',
+        getPasswordPolicyErrorMessage(error, getLoadedPasswordPolicy())
       );
     }
   }, [isError, error]);

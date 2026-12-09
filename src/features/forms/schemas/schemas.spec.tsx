@@ -207,16 +207,31 @@ describe('form schemas', () => {
   });
 
   describe('passwords', () => {
-    it('formChangePassword: the new password must differ from the old one and be strong', () => {
+    // The rule itself comes from the API and is applied by GenericField:
+    // the schemas only flag their new-password field.
+    (
+      [
+        [formChangePassword, 'newPassword'],
+        [formResetPassword, 'newPassword'],
+        [formFinalizeAccount, 'setPassword'],
+      ] as const
+    ).forEach(([schema, name]) => {
+      it(`${schema.id}: the new password follows the password policy`, () => {
+        expect(getField(schema, name).passwordPolicy).toBe(true);
+        expect(failures(schema, name, 'mon chat aime le soleil')).toEqual([]);
+        expect(failures(schema, 'confirmPassword', 'abc')).not.toContain(
+          PASSWORD_ERROR
+        );
+      });
+    });
+
+    it('formChangePassword: the new password must differ from the old one', () => {
       const values = { oldPassword: STRONG_PASSWORD };
       expect(
         failures(formChangePassword, 'newPassword', STRONG_PASSWORD, values)
       ).toEqual([
-        "Le nouveau mot de passe ne peux pas être le même que l'ancien",
+        "Le nouveau mot de passe ne peut pas être le même que l'ancien",
       ]);
-      expect(
-        failures(formChangePassword, 'newPassword', 'abc', values)
-      ).toEqual([PASSWORD_ERROR]);
       expect(
         failures(
           formChangePassword,
@@ -225,80 +240,27 @@ describe('form schemas', () => {
           values
         )
       ).toEqual([]);
-    });
-
-    it('formChangePassword: accepts a new password when no old one is typed', () => {
       expect(
         failures(formChangePassword, 'newPassword', STRONG_PASSWORD, {})
       ).toEqual([]);
     });
 
-    it('formChangePassword: the confirmation must be strong and match the new password', () => {
-      const values = { newPassword: STRONG_PASSWORD };
-      expect(
-        failures(formChangePassword, 'confirmPassword', STRONG_PASSWORD, values)
-      ).toEqual([]);
-      expect(
-        failures(
-          formChangePassword,
-          'confirmPassword',
-          ANOTHER_STRONG_PASSWORD,
-          values
-        )
-      ).toEqual([MISMATCH_ERROR]);
-      expect(
-        failures(formChangePassword, 'confirmPassword', 'abc', values)
-      ).toEqual([PASSWORD_ERROR, MISMATCH_ERROR]);
-    });
-
-    it('formResetPassword: strength then match', () => {
-      expect(
-        failures(formResetPassword, 'newPassword', STRONG_PASSWORD)
-      ).toEqual([]);
-      expect(failures(formResetPassword, 'newPassword', 'abc')).toEqual([
-        PASSWORD_ERROR,
-      ]);
-      const values = { newPassword: STRONG_PASSWORD };
-      expect(
-        failures(formResetPassword, 'confirmPassword', STRONG_PASSWORD, values)
-      ).toEqual([]);
-      expect(
-        failures(
-          formResetPassword,
-          'confirmPassword',
-          ANOTHER_STRONG_PASSWORD,
-          values
-        )
-      ).toEqual([MISMATCH_ERROR]);
-      expect(
-        failures(formResetPassword, 'confirmPassword', 'abc', values)
-      ).toEqual([PASSWORD_ERROR, MISMATCH_ERROR]);
-    });
-
-    it('formFinalizeAccount: strength then match', () => {
-      expect(
-        failures(formFinalizeAccount, 'setPassword', STRONG_PASSWORD)
-      ).toEqual([]);
-      expect(failures(formFinalizeAccount, 'setPassword', 'abc')).toEqual([
-        PASSWORD_ERROR,
-      ]);
-      const values = { setPassword: STRONG_PASSWORD };
-      expect(
-        failures(
-          formFinalizeAccount,
-          'confirmPassword',
-          STRONG_PASSWORD,
-          values
-        )
-      ).toEqual([]);
-      expect(
-        failures(
-          formFinalizeAccount,
-          'confirmPassword',
-          ANOTHER_STRONG_PASSWORD,
-          values
-        )
-      ).toEqual([MISMATCH_ERROR]);
+    (
+      [
+        [formChangePassword, 'newPassword'],
+        [formResetPassword, 'newPassword'],
+        [formFinalizeAccount, 'setPassword'],
+      ] as const
+    ).forEach(([schema, name]) => {
+      it(`${schema.id}: the confirmation must match the new password`, () => {
+        const values = { [name]: STRONG_PASSWORD };
+        expect(
+          failures(schema, 'confirmPassword', STRONG_PASSWORD, values)
+        ).toEqual([]);
+        expect(
+          failures(schema, 'confirmPassword', ANOTHER_STRONG_PASSWORD, values)
+        ).toEqual([MISMATCH_ERROR]);
+      });
     });
   });
 

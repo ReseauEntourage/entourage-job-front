@@ -2,6 +2,10 @@ import { Api } from '@/src/api';
 import { isConflictError } from '@/src/api/axiosErrors';
 import { Nudge } from '@/src/api/types';
 import { GA_TAGS } from '@/src/constants/tags';
+import {
+  getPasswordPolicyApiError,
+  PasswordPolicyError,
+} from '@/src/features/password-policy';
 import { RegistrationFlow } from '@/src/features/registration/flows/flows.types';
 import { UserRoleByFlow } from '@/src/features/registration/registration.config';
 import { RegistrationData } from '@/src/features/registration/registration.types';
@@ -14,7 +18,8 @@ import { PreRegistrationPreferences } from './registration.slice';
 
 // `'GENERIC'` (not `null`) for the non-conflict failure case: RTK Query
 // treats a `queryFn` result with a falsy `error` and no `data` as invalid.
-export type CreateUserError = 'DUPLICATE_EMAIL' | 'GENERIC';
+export type CreateUserError =
+  'DUPLICATE_EMAIL' | 'GENERIC' | PasswordPolicyError;
 
 /**
  * Shared between the auto-submit listener (`registration.listeners.ts`,
@@ -102,6 +107,10 @@ export const registrationApi = api.injectEndpoints({
         } catch (err) {
           if (isConflictError(err)) {
             return { error: 'DUPLICATE_EMAIL' as CreateUserError };
+          }
+          const passwordError = getPasswordPolicyApiError(err);
+          if (passwordError) {
+            return { error: passwordError as CreateUserError };
           }
           console.error('Error during user registration:', err);
           return { error: 'GENERIC' as CreateUserError };

@@ -262,6 +262,28 @@ describe('registration api', () => {
       });
     });
 
+    it('returns the PASSWORD_* code when the API refuses the password', async () => {
+      const store = createTestStore({
+        registration: {
+          ...slice.getInitialState(),
+          selectedFlow: RegistrationFlow.CANDIDATE,
+          data: buildRegistrationData(),
+        },
+      });
+      mockedApi.postUserRegistration.mockRejectedValue({
+        isAxiosError: true,
+        response: { status: 400, data: { message: 'PASSWORD_BREACHED' } },
+      });
+
+      store.dispatch(actions.createUserRequested());
+      await flushPromises();
+
+      expect(selectCreateUserResult(store)).toMatchObject({
+        isError: true,
+        error: 'PASSWORD_BREACHED',
+      });
+    });
+
     it('clears isLoading when the API responds with a 409 conflict, so the step can be submitted again', async () => {
       const store = createTestStore({
         registration: {
