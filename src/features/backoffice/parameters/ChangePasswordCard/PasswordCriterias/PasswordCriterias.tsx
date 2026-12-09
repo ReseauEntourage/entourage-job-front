@@ -39,12 +39,9 @@ function getGuide(value: string, policy: PasswordPolicy | null) {
   }
   const length = passwordLength(value);
   if (length === 0) {
-    const noTypes =
-      policy.requiredCharacterTypes.length === 0
-        ? ', sans majuscule ni chiffre obligatoires'
-        : '';
+    // Optional character types are said in the tips, not repeated here
     return {
-      text: `Au moins ${policy.minLength} caractères${noTypes} : une phrase de quelques mots suffit.`,
+      text: `Au moins ${policy.minLength} caractères : une phrase de quelques mots suffit.`,
       color: COLORS.darkGray,
     };
   }
