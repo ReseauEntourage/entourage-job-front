@@ -147,3 +147,12 @@ export const getReferentAccountError = (
     ? (data as ZoneReferentAccountError)
     : null;
 };
+
+/** First letters of the first and last names, « ? » without a name. */
+export const getInitials = (
+  firstName?: string | null,
+  lastName?: string | null
+) =>
+  [firstName, lastName]
+    .map((name) => name?.trim().charAt(0).toUpperCase() ?? '')
+    .join('') || '?';

@@ -6,6 +6,7 @@ import { ReferentAccountRefusedModal } from '@/src/features/backoffice/admin/ref
 import { getReferentAccountError } from '@/src/features/backoffice/admin/referents/referents.utils';
 import { openModal } from '@/src/features/modals/Modal';
 import { authenticationActions } from '@/src/use-cases/authentication';
+import { notificationsActions } from '@/src/use-cases/notifications';
 import { ModalConfirm } from '../Modal/ModalGeneric/ModalConfirm';
 import { StyledContainer } from './DeleteAccountModal.styles';
 
@@ -26,7 +27,15 @@ export function DeleteAccountModal() {
         );
         return;
       }
-      throw error;
+      console.error(error);
+      dispatch(
+        notificationsActions.addNotification({
+          type: 'danger',
+          message:
+            "Une erreur s'est produite lors de la suppression de votre compte",
+        })
+      );
+      return;
     }
     dispatch(authenticationActions.logoutRequested());
   };

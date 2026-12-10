@@ -281,6 +281,17 @@ describe('EditMemberModal', () => {
     expect(openModal).not.toHaveBeenCalled();
   });
 
+  it('keeps the member when the update is refused', async () => {
+    // Refused role change of a referent: the hook opens its own modal
+    mockSubmit.mockResolvedValue(undefined);
+    render(<EditMemberModal user={user()} setUser={setUser} />);
+
+    fireEvent.click(screen.getByText('submit-edit'));
+
+    await waitFor(() => expect(mockSubmit).toHaveBeenCalled());
+    expect(setUser).not.toHaveBeenCalled();
+  });
+
   it('asks for confirmation before changing the role, and saves only when confirmed', async () => {
     mockSubmit.mockResolvedValue({ id: 'u1' });
     render(<EditMemberModal user={user()} setUser={setUser} />);
@@ -420,6 +431,35 @@ describe('ParametersMemberTab', () => {
         message: 'Erreur de confirmation',
       })
     );
+    expect(replace).not.toHaveBeenCalled();
+  });
+
+  it('explains why a referent account cannot be deleted', async () => {
+    (Api.deleteUser as jest.Mock).mockRejectedValue({
+      isAxiosError: true,
+      response: {
+        status: 409,
+        data: {
+          error: 'REFERENT_ACCOUNT',
+          assignments: ['Lyon — coach', 'Lyon — prescripteur'],
+        },
+      },
+    });
+    const { store } = setup();
+    openDeleteModal();
+
+    await act(async () => {
+      fireEvent.click(screen.getByText('confirm-delete'));
+    });
+
+    expect(mockCloseModal).toHaveBeenCalledTimes(1);
+    const refusedModal = (openModal as jest.Mock).mock.calls[1][0];
+    expect(refusedModal.props).toEqual({
+      name: 'Awa Diallo',
+      assignments: ['Lyon — coach', 'Lyon — prescripteur'],
+      action: 'deletion',
+    });
+    expect(selectNotifications(store.getState())).toEqual([]);
     expect(replace).not.toHaveBeenCalled();
   });
 

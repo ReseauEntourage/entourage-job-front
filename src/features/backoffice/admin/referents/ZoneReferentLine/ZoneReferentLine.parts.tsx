@@ -5,7 +5,8 @@ import { LucidIcon } from '@/src/components/ui/Icons/LucidIcon';
 import { ImgUserProfile } from '@/src/components/ui/Images';
 import { ImgProfile } from '@/src/components/ui/Images/ImgProfile/ImgProfile';
 import { COLORS } from '@/src/constants/styles';
-import { getReferentName } from '../referents.utils';
+import { getInitialFontSize } from '@/src/features/backoffice/StaffContactCard/StaffContactPicture';
+import { getInitials, getReferentName } from '../referents.utils';
 
 /** « Confirmé » or « À confirmer ». */
 export function ZoneReferentStatusBadge({
@@ -44,11 +45,15 @@ export function ZoneReferentAvatar({
 }) {
   const { referent } = line;
   const name = getReferentName(line) || '?';
+  const initials = getInitials(referent.firstName, referent.lastName);
+  const initialFontSize = getInitialFontSize(size);
   if (!referent.userId) {
     return (
       <ImgProfile
         pictureUrl={null}
         placeholder={name}
+        initials={initials}
+        initialFontSize={initialFontSize}
         size={size}
         bgColor={COLORS.darkTeal}
       />
@@ -60,6 +65,8 @@ export function ZoneReferentAvatar({
       hasPicture={referent.hasPicture}
       size={size}
       bgColor={COLORS.darkTeal}
+      initials={initials}
+      initialFontSize={initialFontSize}
     />
   );
 }

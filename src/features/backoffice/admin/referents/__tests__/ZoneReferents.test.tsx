@@ -9,10 +9,12 @@ import { renderWithProviders } from '@/src/store/testUtils/renderWithProviders';
 import { ZoneReferentSaveError } from '@/src/use-cases/zone-referents';
 import { EditZoneReferentModal } from '../EditZoneReferentModal';
 import { ReferentAccountRefusedModal } from '../ReferentAccountRefusedModal';
+import { ZoneReferentAvatar } from '../ZoneReferentLine/ZoneReferentLine.parts';
 import { ZoneReferentsList } from '../ZoneReferentsList';
 import {
   formatLastUpdate,
   getAssignmentsLabel,
+  getInitials,
   getReferentAccountError,
   ZONE_REFERENT_GROUPS,
   ZONE_REFERENT_ZONES,
@@ -173,7 +175,9 @@ describe('Zone referents', () => {
     });
 
     it('shows the refusal of the server', async () => {
-      mockUpdate.mockResolvedValue({ error: ZoneReferentSaveError.INVALID });
+      mockUpdate.mockResolvedValue({
+        error: ZoneReferentSaveError.INVALID_REFERENT,
+      });
       renderModal();
 
       fireEvent.click(screen.getByTestId('zone-referent-save'));
@@ -184,6 +188,48 @@ describe('Zone referents', () => {
       expect(
         screen.getByText(/Choisissez un compte admin/)
       ).toBeInTheDocument();
+    });
+  });
+
+  describe('EditZoneReferentModal (more cases)', () => {
+    const renderModal = () =>
+      renderWithProviders(
+        <EditZoneReferentModal line={buildLine()} lines={[buildLine()]} />
+      );
+
+    it('shows an email refused by the server under the email field', async () => {
+      mockUpdate.mockResolvedValue({
+        error: ZoneReferentSaveError.INVALID_EMAIL,
+      });
+      renderModal();
+
+      fireEvent.click(screen.getByTestId('zone-referent-save'));
+
+      expect(
+        await screen.findByText(/Saisissez une adresse email valide/)
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText(/Choisissez un compte admin/)
+      ).not.toBeInTheDocument();
+    });
+
+    it('hides the refusal once a field is edited', async () => {
+      renderModal();
+      fireEvent.change(screen.getByTestId('zone-referent-contact-email'), {
+        target: { value: 'invalide' },
+      });
+      fireEvent.click(screen.getByTestId('zone-referent-save'));
+      expect(
+        await screen.findByTestId('zone-referent-refused')
+      ).toBeInTheDocument();
+
+      fireEvent.change(screen.getByTestId('zone-referent-contact-email'), {
+        target: { value: 'coachs.lille@entourage-pro.fr' },
+      });
+
+      expect(
+        screen.queryByTestId('zone-referent-refused')
+      ).not.toBeInTheDocument();
     });
   });
 
@@ -224,6 +270,26 @@ describe('Zone referents', () => {
     });
   });
 
+  describe('ZoneReferentAvatar', () => {
+    it('shows the initials of the first and last names', () => {
+      renderWithProviders(
+        <ZoneReferentAvatar
+          line={buildLine({
+            referent: {
+              userId: 'user-laure',
+              firstName: 'Laure',
+              lastName: 'Dupont',
+              img: '',
+              hasPicture: false,
+            },
+          })}
+        />
+      );
+
+      expect(screen.getByText('LD')).toBeInTheDocument();
+    });
+  });
+
   describe('utils', () => {
     it('formats the last update and the assignments', () => {
       expect(formatLastUpdate(buildLine())).toBe('Configuration d’origine');
@@ -241,6 +307,12 @@ describe('Zone referents', () => {
           buildLine({ zone: 'RENNES' }),
         ])
       ).toBe('Admin · référent(e) de Lille et Rennes');
+    });
+
+    it('builds the initials of a name', () => {
+      expect(getInitials('Laure', 'Dupont')).toBe('LD');
+      expect(getInitials('laure', null)).toBe('L');
+      expect(getInitials('', null)).toBe('?');
     });
 
     it('recognises the 409 of a referent account only', () => {

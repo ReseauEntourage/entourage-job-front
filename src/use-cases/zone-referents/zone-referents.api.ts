@@ -13,10 +13,18 @@ export const ZONE_REFERENTS_TAG = 'ZoneReferents';
 
 /** Failures of a save, so that the modal can point at the faulty field. */
 export enum ZoneReferentSaveError {
-  // 400: unknown zone or profile, invalid email, or the account is not an admin
-  INVALID = 'INVALID',
+  // 400 on the contact email (refused by @IsEmail on the back)
+  INVALID_EMAIL = 'INVALID_EMAIL',
+  // 400 on the referent: the account is not an active admin
+  INVALID_REFERENT = 'INVALID_REFERENT',
   FAILED = 'FAILED',
 }
+
+// The validation messages of the back name the faulty field
+const getInvalidField = (message: unknown) =>
+  [message].flat().some((text) => String(text).includes('contactEmail'))
+    ? ZoneReferentSaveError.INVALID_EMAIL
+    : ZoneReferentSaveError.INVALID_REFERENT;
 
 const zoneReferentsTaggedApi = api.enhanceEndpoints({
   addTagTypes: [ZONE_REFERENTS_TAG],
@@ -64,7 +72,7 @@ export const zoneReferentsApi = zoneReferentsTaggedApi.injectEndpoints({
           return {
             error:
               isAxiosError(error) && error.response?.status === 400
-                ? ZoneReferentSaveError.INVALID
+                ? getInvalidField(error.response.data?.message)
                 : ZoneReferentSaveError.FAILED,
           };
         }

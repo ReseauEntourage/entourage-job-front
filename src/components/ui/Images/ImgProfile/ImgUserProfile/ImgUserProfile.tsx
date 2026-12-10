@@ -17,6 +17,9 @@ interface ImgUserProfileProps {
   highlight?: boolean;
   // Background of the initial when there is no picture
   bgColor?: string;
+  // Letters and font size shown without a picture (see ImgProfile)
+  initials?: string;
+  initialFontSize?: number;
 }
 
 export const ImgUserProfile = ({
@@ -25,6 +28,8 @@ export const ImgUserProfile = ({
   size = 40,
   highlight = false,
   bgColor,
+  initials,
+  initialFontSize,
 }: ImgUserProfileProps) => {
   const [hash, setHash] = useState<number>(Date.now());
 
@@ -53,6 +58,8 @@ export const ImgUserProfile = ({
       size={size}
       highlight={highlight}
       bgColor={bgColor}
+      initials={initials}
+      initialFontSize={initialFontSize}
       alt={`photo de ${user.firstName}`}
       cover
     />

@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { isEmail } from 'validator';
 import { ZoneReferentAdmin, ZoneReferentLine } from '@/src/api/types';
 import { Alert, Button, Text } from '@/src/components/ui';
 import { AlertType } from '@/src/components/ui/Alert/Alert.types';
@@ -10,6 +11,7 @@ import { TextInput } from '@/src/components/ui/Inputs/TextInput';
 import { Spinner } from '@/src/components/ui/Spinner';
 import { COLORS } from '@/src/constants/styles';
 import { FilterConstant } from '@/src/constants/utils';
+import { getInitialFontSize } from '@/src/features/backoffice/StaffContactCard/StaffContactPicture';
 import { useModalContext } from '@/src/features/modals/Modal';
 import { ModalGeneric } from '@/src/features/modals/Modal/ModalGeneric';
 import { notificationsActions } from '@/src/use-cases/notifications';
@@ -22,6 +24,7 @@ import { ZoneReferentStatusBadge } from '../ZoneReferentLine';
 import {
   formatLineTitle,
   getAssignmentsLabel,
+  getInitials,
   getLineMembersLabel,
   getReferentName,
 } from '../referents.utils';
@@ -32,8 +35,6 @@ import {
   StyledFooter,
   StyledPendingStatus,
 } from './EditZoneReferentModal.styles';
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const REFERENT_ERROR =
   'Choisissez un compte admin : une ligne ne peut pas rester sans référent.';
@@ -62,6 +63,8 @@ const AdminOptionLabel = ({
       hasPicture={admin.hasPicture}
       size={36}
       bgColor={COLORS.darkTeal}
+      initials={getInitials(admin.firstName, admin.lastName)}
+      initialFontSize={getInitialFontSize(36)}
     />
     <div>
       <Text weight="semibold">
@@ -125,15 +128,28 @@ export function EditZoneReferentModal({
     [lines, searchAdmins]
   );
 
+  const emailError = `Saisissez une adresse email valide, par exemple ${
+    line.contactEmail || 'contact@entourage-pro.fr'
+  }. Ce champ ne peut pas être vide.`;
+
+  // Editing a field hides the refusal until the next save
+  const onReferentChange = (option: AdminOption | null) => {
+    setReferent(option);
+    setRefused(false);
+  };
+  const onContactEmailChange = (value: string) => {
+    setContactEmail(value);
+    setRefused(false);
+  };
+
   const validate = () => {
     const nextErrors: typeof errors = {};
     if (!referent) {
       nextErrors.referent = REFERENT_ERROR;
     }
-    if (!EMAIL_REGEX.test(contactEmail.trim())) {
-      nextErrors.email = `Saisissez une adresse email valide, par exemple ${
-        line.contactEmail || 'contact@entourage-pro.fr'
-      }. Ce champ ne peut pas être vide.`;
+    // Same rule as @IsEmail on the back
+    if (!isEmail(contactEmail.trim())) {
+      nextErrors.email = emailError;
     }
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
@@ -144,6 +160,7 @@ export function EditZoneReferentModal({
       setRefused(true);
       return;
     }
+    setRefused(false);
     const result = await updateZoneReferent({
       zone: line.zone,
       group: line.group,
@@ -151,7 +168,11 @@ export function EditZoneReferentModal({
     });
     if ('error' in result && result.error) {
       setRefused(true);
-      if (result.error === ZoneReferentSaveError.INVALID) {
+      if (result.error === ZoneReferentSaveError.INVALID_EMAIL) {
+        setErrors({ email: emailError });
+        return;
+      }
+      if (result.error === ZoneReferentSaveError.INVALID_REFERENT) {
         setErrors({ referent: REFERENT_ERROR });
         return;
       }
@@ -236,7 +257,7 @@ export function EditZoneReferentModal({
             showLabel
             placeholder={getReferentName(line) || 'Rechercher un compte admin'}
             value={referent as AdminOption}
-            onChange={(option) => setReferent(option)}
+            onChange={onReferentChange}
             loadOptions={loadOptions}
             noOptionsMessage={(search) =>
               search
@@ -262,7 +283,7 @@ export function EditZoneReferentModal({
           showLabel
           type="email"
           value={contactEmail}
-          onChange={setContactEmail}
+          onChange={onContactEmailChange}
           noMarginBottom
           hint={`L'adresse que voient ${getLineMembersLabel(
             line
