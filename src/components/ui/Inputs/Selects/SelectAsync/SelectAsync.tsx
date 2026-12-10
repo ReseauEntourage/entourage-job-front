@@ -114,9 +114,9 @@ export function SelectAsync<T extends FilterConstant | FilterConstant[]>({
             (showLabel ? placeholder : placeholder || title) ||
             'Sélectionnez dans la liste...'
           }
-          noOptionsMessage={({ inputValue }) => {
+          noOptionsMessage={(state) => {
             return noOptionsMessage
-              ? noOptionsMessage(inputValue)
+              ? noOptionsMessage(state?.inputValue ?? '')
               : `Aucun résultat`;
           }}
           loadingMessage={() => {
