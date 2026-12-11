@@ -20,11 +20,17 @@ export enum ZoneReferentSaveError {
   FAILED = 'FAILED',
 }
 
-// The validation messages of the back name the faulty field
-const getInvalidField = (message: unknown) =>
-  [message].flat().some((text) => String(text).includes('contactEmail'))
-    ? ZoneReferentSaveError.INVALID_EMAIL
-    : ZoneReferentSaveError.INVALID_REFERENT;
+// Explicit code of a 400 from the back. UNKNOWN_LINE cannot come from the
+// page (its zones and profiles are fixed): it is reported as a failure.
+export const getInvalidField = (code: unknown) => {
+  if (code === 'INVALID_CONTACT_EMAIL') {
+    return ZoneReferentSaveError.INVALID_EMAIL;
+  }
+  if (code === 'INVALID_REFERENT') {
+    return ZoneReferentSaveError.INVALID_REFERENT;
+  }
+  return ZoneReferentSaveError.FAILED;
+};
 
 const zoneReferentsTaggedApi = api.enhanceEndpoints({
   addTagTypes: [ZONE_REFERENTS_TAG],
@@ -72,7 +78,7 @@ export const zoneReferentsApi = zoneReferentsTaggedApi.injectEndpoints({
           return {
             error:
               isAxiosError(error) && error.response?.status === 400
-                ? getInvalidField(error.response.data?.message)
+                ? getInvalidField(error.response.data?.error)
                 : ZoneReferentSaveError.FAILED,
           };
         }
