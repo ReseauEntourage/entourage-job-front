@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useSelector } from 'react-redux';
-import { Card, LegacyImg, SimpleLink } from '@/src/components/ui';
+import { Card, SimpleLink } from '@/src/components/ui';
 import { Spinner } from '@/src/components/ui/Spinner';
 import { Text } from '@/src/components/ui/Text';
 import { useCurrentUserProfile } from '@/src/hooks/current-user/useCurrentUserProfile';
@@ -17,6 +17,7 @@ import {
   StyledStaffContactRole,
   StyledStaffContactText,
 } from './StaffContactCard.styles';
+import { StaffContactPicture } from './StaffContactPicture';
 import { getStaffContactZoneLabel } from './staffContactZone';
 
 interface StaffContactCardProps {
@@ -57,7 +58,7 @@ export const StaffContactCard = ({
     return (
       <StyledStaffContactCompact>
         <StyledStaffContactCompactPicture>
-          <LegacyImg src={staffContact.img} alt={staffContact.name} cover />
+          <StaffContactPicture contact={staffContact} size={48} />
         </StyledStaffContactCompactPicture>
         <div>
           <Text weight="bold">{staffContact.name}</Text>
@@ -76,7 +77,7 @@ export const StaffContactCard = ({
         {!isLoading && staffContact && (
           <>
             <StyledStaffContactPicture>
-              <LegacyImg src={staffContact.img} alt={staffContact.name} cover />
+              <StaffContactPicture contact={staffContact} size={120} />
             </StyledStaffContactPicture>
             <StyledStaffContactNameContainer>
               <StyledStaffContactName>

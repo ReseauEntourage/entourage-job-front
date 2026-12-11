@@ -67,6 +67,16 @@ describe('OnboardingReferentContact', () => {
     ).toBe(`mailto:${contact.email}`);
   });
 
+  it('shows the initial of a referent without picture', () => {
+    mockStaffContact.mockReturnValue({ ...contact, hasPicture: false });
+    render(<OnboardingReferentContact />);
+
+    fireEvent.click(getToggle());
+
+    expect(screen.getByText('C')).toBeTruthy();
+    expect(screen.queryByRole('img', { name: 'Camille Martin' })).toBeNull();
+  });
+
   it('displays "National" for a person outside the covered zones', () => {
     const outOfZone = DEPARTMENTS.find((dept) => dept.zone === ADMIN_ZONES.HZ);
     mockProfile.mockReturnValue({ department: outOfZone?.name });

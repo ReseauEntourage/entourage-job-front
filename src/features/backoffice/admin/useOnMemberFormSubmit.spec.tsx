@@ -6,10 +6,15 @@ import { Provider } from 'react-redux';
 import { Api } from '@/src/api';
 import { Actions } from '@/src/constants/utils';
 import { CREATE_NEW_ORGANIZATION_VALUE } from '@/src/features/forms/schemas/formAddUser';
+import { openModal } from '@/src/features/modals/Modal';
 import { createTestStore } from '@/src/store/testUtils/createTestStore';
 import { useOnMemberFormSubmit } from './useOnMemberFormSubmit';
 
 jest.mock('@/src/api');
+jest.mock('@/src/features/modals/Modal', () => ({
+  ...jest.requireActual('@/src/features/modals/Modal'),
+  openModal: jest.fn(),
+}));
 
 const baseFields = {
   firstName: 'Awa',
@@ -143,6 +148,30 @@ describe('useOnMemberFormSubmit', () => {
     });
     expect(messages()).toEqual(['Cette adresse email est déjà utilisée']);
     expect(closeModal).not.toHaveBeenCalled();
+  });
+
+  it('explains why the role of a referent cannot change', async () => {
+    const apiCall = jest.fn().mockRejectedValue({
+      isAxiosError: true,
+      response: {
+        status: 409,
+        data: { error: 'REFERENT_ACCOUNT', assignments: ['Lille — coach'] },
+      },
+    });
+    const closeModal = jest.fn();
+    const { result, messages } = setup(apiCall, Actions.UPDATE);
+    let returned: unknown = 'not called';
+    await act(async () => {
+      returned = await result.current.onSubmit(baseFields as any, closeModal);
+    });
+    expect(returned).toBeUndefined();
+    expect(closeModal).toHaveBeenCalled();
+    expect((openModal as jest.Mock).mock.calls[0][0].props).toEqual({
+      name: 'Awa Diallo',
+      assignments: ['Lille — coach'],
+      action: 'role',
+    });
+    expect(messages()).toEqual([]);
   });
 
   it('reports a generic failure', async () => {

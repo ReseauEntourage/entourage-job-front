@@ -52,6 +52,8 @@ const interceptOnboarding = ({ withContact }: { withContact: boolean }) => {
             name: 'Camille Martin',
             email: 'camille.martin@example.org',
             img: '/static/img/profile-placeholder.png',
+            // A referent without a picture shows the initial of the name
+            hasPicture: false,
           },
         }
       : { statusCode: 404 }
@@ -91,7 +93,7 @@ describe('Onboarding - contact du référent', () => {
 
     cy.capture('Volet du contact ouvert', {
       caption:
-        'Un clic sur le bouton affiche la photo, le nom, le rôle avec la zone, et l’email du référent.',
+        'Un clic sur le bouton affiche la photo (ici l’initiale, le référent n’ayant pas de photo), le nom, le rôle avec la zone, et l’email du référent.',
       capture: 'viewport',
     });
   });

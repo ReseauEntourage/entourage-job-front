@@ -328,6 +328,10 @@ export const renderLinks = (
                 name: 'Les signalements',
                 badge: 'reports',
               },
+              {
+                href: '/backoffice/admin/referents',
+                name: 'Les référents',
+              },
             ],
             // The cog shows the badge too, visible with the menu closed
             badge: 'reports',

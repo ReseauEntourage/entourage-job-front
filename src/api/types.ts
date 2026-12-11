@@ -429,9 +429,56 @@ export type AchievementProgressionEntry = {
 };
 
 export type StaffContact = {
+  // Account of the zone referent (missing while its line is not confirmed and its legacy account is unknown)
+  userId?: string;
   name: string;
   email: string;
   img: string;
+  // Without a picture, the contact shows the initial of the name
+  hasPicture?: boolean;
+};
+
+export type ZoneReferentGroup = 'candidate' | 'coach' | 'referer' | 'company';
+
+export type ZoneReferentLineStatus = 'confirmed' | 'pending';
+
+/** A line of the « Référents » back office page: one zone and one profile. */
+export type ZoneReferentLine = {
+  zone: AdminZone;
+  group: ZoneReferentGroup;
+  status: ZoneReferentLineStatus;
+  referent: {
+    userId: string | null;
+    firstName: string;
+    lastName: string | null;
+    img: string;
+    hasPicture: boolean;
+  };
+  contactEmail: string;
+  updatedBy: { firstName: string; lastName: string } | null;
+  updatedAt: string | null;
+};
+
+/** An admin account that can be chosen as zone referent. */
+export type ZoneReferentAdmin = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  hasPicture: boolean;
+};
+
+export type ZoneReferentUpdateDto = {
+  userId: string;
+  contactEmail: string;
+};
+
+/** Body of the 409 returned when an action would remove a referent account. */
+export type ZoneReferentAccountError = {
+  statusCode: 409;
+  error: 'REFERENT_ACCOUNT';
+  message: string;
+  assignments: string[];
 };
 
 export type CurrentUserIdentity = {

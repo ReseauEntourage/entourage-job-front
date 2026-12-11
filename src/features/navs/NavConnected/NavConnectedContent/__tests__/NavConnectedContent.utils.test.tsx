@@ -90,6 +90,7 @@ describe('NavConnectedContent.utils - help groups entries', () => {
       'Les structures partenaires',
       'Les groupes',
       'Les signalements',
+      'Les référents',
     ]);
     expect(
       administration?.subMenu?.map(
@@ -102,6 +103,7 @@ describe('NavConnectedContent.utils - help groups entries', () => {
       '/backoffice/admin/structures?zone=PARIS',
       '/backoffice/admin/groupes',
       '/backoffice/admin/signalements',
+      '/backoffice/admin/referents',
     ]);
   });
 

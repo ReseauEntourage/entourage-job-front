@@ -41,7 +41,10 @@ export function EditMemberModal({ user, setUser }: EditMemberModalProps) {
       closeModal
     ) => {
       const updatedUser = await onSubmit(fields, closeModal);
-      setUser(updatedUser);
+      // A refused update (referent account, email taken…) keeps the member
+      if (updatedUser) {
+        setUser(updatedUser);
+      }
     },
     [onSubmit, setUser]
   );

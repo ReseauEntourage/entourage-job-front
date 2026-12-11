@@ -14,6 +14,10 @@ interface ImgProfileProps {
   alt?: string;
   cover?: boolean;
   bgColor?: string;
+  // Letters shown without a picture (first letter of placeholder by default)
+  initials?: string;
+  // Font size of those letters (half of the size by default)
+  initialFontSize?: number;
 }
 
 export const ImgProfile = ({
@@ -24,6 +28,8 @@ export const ImgProfile = ({
   placeholder,
   cover = true,
   bgColor = COLORS.primaryBlue,
+  initials,
+  initialFontSize,
 }: ImgProfileProps) => {
   return (
     <StyledImgProfileContainer
@@ -34,8 +40,10 @@ export const ImgProfile = ({
       {pictureUrl ? (
         <LegacyImg src={pictureUrl} alt={alt} cover={cover} />
       ) : (
-        <StyledImgProfileInitial style={{ fontSize: size / 2, color: '#fff' }}>
-          {placeholder.substring(0, 1)}
+        <StyledImgProfileInitial
+          style={{ fontSize: initialFontSize ?? size / 2, color: '#fff' }}
+        >
+          {initials ?? placeholder.substring(0, 1)}
         </StyledImgProfileInitial>
       )}
     </StyledImgProfileContainer>
