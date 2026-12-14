@@ -1,14 +1,17 @@
 import { AxiosResponse } from 'axios';
-import { useCallback, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { Api } from '@/src/api';
 import { UserDto } from '@/src/api/types';
 import { Action, ActionsLabels } from '@/src/constants/utils';
+import { ReferentAccountRefusedModal } from '@/src/features/backoffice/admin/referents/ReferentAccountRefusedModal';
+import { getReferentAccountError } from '@/src/features/backoffice/admin/referents/referents.utils';
 import { ExtractFormSchemaValidation } from '@/src/features/forms/FormSchema';
 import {
   CREATE_NEW_ORGANIZATION_VALUE,
   formAddUser,
 } from '@/src/features/forms/schemas/formAddUser';
+import { openModal } from '@/src/features/modals/Modal';
 import { usePrevious } from '@/src/hooks/utils';
 import { notificationsActions } from '@/src/use-cases/notifications';
 
@@ -94,6 +97,18 @@ export function useOnMemberFormSubmit(
         return data;
       } catch (error) {
         console.error(error);
+        const referentError = getReferentAccountError(error);
+        if (referentError) {
+          closeModal();
+          openModal(
+            React.createElement(ReferentAccountRefusedModal, {
+              name: `${fields.firstName} ${fields.lastName}`,
+              assignments: referentError.assignments,
+              action: 'role',
+            })
+          );
+          return;
+        }
         if (
           // @ts-expect-error after enable TS strict mode. Please, try to fix it
           error?.response?.status === 409

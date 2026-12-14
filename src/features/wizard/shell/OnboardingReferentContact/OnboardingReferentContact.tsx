@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { LegacyImg, SimpleLink } from '@/src/components/ui';
+import { SimpleLink } from '@/src/components/ui';
 import { LucidIcon } from '@/src/components/ui/Icons/LucidIcon';
 import { Text } from '@/src/components/ui/Text';
+import { StaffContactPicture } from '@/src/features/backoffice/StaffContactCard/StaffContactPicture';
 import {
   StyledOnboardingReferentContact,
   StyledOnboardingReferentContactBody,
@@ -81,7 +82,7 @@ export const OnboardingReferentContact = () => {
           </Text>
           <StyledOnboardingReferentContactBody>
             <StyledOnboardingReferentContactPicture>
-              <LegacyImg src={contact.img} alt={contact.name} cover />
+              <StaffContactPicture contact={contact} size={36} />
             </StyledOnboardingReferentContactPicture>
             <StyledOnboardingReferentContactText>
               <Text size="small">
