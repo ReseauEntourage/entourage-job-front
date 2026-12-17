@@ -7,3 +7,5 @@ scripts:
     # Front port and API URL, aligned with the back worktree on the same branch name
     sh scripts/orca-worktree-env.sh
     pnpm install
+  # On deletion: stop what still listens on the front port and release the slot.
+  archive: sh scripts/orca-worktree-cleanup.sh
