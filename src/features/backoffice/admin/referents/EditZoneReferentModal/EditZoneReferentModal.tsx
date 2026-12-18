@@ -20,7 +20,6 @@ import {
   useUpdateZoneReferentMutation,
   ZoneReferentSaveError,
 } from '@/src/use-cases/zone-referents';
-import { ZoneReferentStatusBadge } from '../ZoneReferentLine';
 import {
   formatLineTitle,
   getAssignmentsLabel,
@@ -33,7 +32,6 @@ import {
   StyledEditZoneReferentForm,
   StyledField,
   StyledFooter,
-  StyledPendingStatus,
 } from './EditZoneReferentModal.styles';
 
 const REFERENT_ERROR =
@@ -88,7 +86,7 @@ export function EditZoneReferentModal({
   const [updateZoneReferent, { isLoading }] = useUpdateZoneReferentMutation();
 
   const [referent, setReferent] = useState<AdminOption | null>(
-    line.referent.userId
+    line.referent
       ? {
           value: line.referent.userId,
           label: (
@@ -96,7 +94,7 @@ export function EditZoneReferentModal({
               admin={{
                 id: line.referent.userId,
                 firstName: line.referent.firstName,
-                lastName: line.referent.lastName ?? '',
+                lastName: line.referent.lastName,
                 hasPicture: line.referent.hasPicture,
               }}
               lines={lines}
@@ -105,7 +103,7 @@ export function EditZoneReferentModal({
         }
       : null
   );
-  const [contactEmail, setContactEmail] = useState(line.contactEmail);
+  const [contactEmail, setContactEmail] = useState(line.contactEmail ?? '');
   const [errors, setErrors] = useState<{ referent?: string; email?: string }>(
     {}
   );
@@ -238,15 +236,6 @@ export function EditZoneReferentModal({
               les champs signalés puis enregistrez à nouveau.
             </Text>
           </Alert>
-        )}
-
-        {line.status === 'pending' && !refused && (
-          <StyledPendingStatus>
-            <ZoneReferentStatusBadge status={line.status} />
-            <Text size="small" color="darkGray">
-              Cette ligne reprend la configuration d&apos;origine.
-            </Text>
-          </StyledPendingStatus>
         )}
 
         <StyledField>

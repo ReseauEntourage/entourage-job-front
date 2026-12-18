@@ -8,11 +8,9 @@ import {
   formatLastUpdate,
   getGroupLabel,
   getReferentName,
+  MISSING_LINE_LABEL,
 } from '../referents.utils';
-import {
-  ZoneReferentAvatar,
-  ZoneReferentStatusBadge,
-} from './ZoneReferentLine.parts';
+import { ZoneReferentAvatar } from './ZoneReferentLine.parts';
 import {
   StyledEmail,
   StyledLineCard,
@@ -42,6 +40,16 @@ const EditButton = ({ line, onEdit }: ZoneReferentLineProps) => (
   </Button>
 );
 
+/** The referent name, or « Non renseignée » for a line never saved. */
+const ReferentName = ({ line }: { line: ZoneReferentLineType }) =>
+  line.referent ? (
+    <Text weight="semibold">{getReferentName(line)}</Text>
+  ) : (
+    <Text weight="semibold" color="darkGray">
+      {MISSING_LINE_LABEL}
+    </Text>
+  );
+
 export function ZoneReferentLineDesktop({
   line,
   onEdit,
@@ -55,25 +63,22 @@ export function ZoneReferentLineDesktop({
         <StyledReferentCell>
           <ZoneReferentAvatar line={line} />
           <StyledReferentName>
-            <Text weight="semibold">{getReferentName(line)}</Text>
+            <ReferentName line={line} />
             <Text size="small" color="darkGray">
-              Compte admin
+              {line.referent ? 'Compte admin' : 'Aucun contact pour ce profil'}
             </Text>
           </StyledReferentName>
         </StyledReferentCell>
       </TdDesktop>
       <TdDesktop>
         <StyledEmail>
-          <Text>{line.contactEmail}</Text>
+          <Text>{line.contactEmail ?? '—'}</Text>
         </StyledEmail>
       </TdDesktop>
       <TdDesktop>
         <Text size="small" color="darkGray">
           {formatLastUpdate(line)}
         </Text>
-      </TdDesktop>
-      <TdDesktop>
-        <ZoneReferentStatusBadge status={line.status} />
       </TdDesktop>
       <TdDesktop keepButtonPadding>
         <EditButton line={line} onEdit={onEdit} />
@@ -93,17 +98,16 @@ export function ZoneReferentLineMobile({
       <StyledLineCardRow>
         <ZoneReferentAvatar line={line} />
         <StyledReferentName>
-          <Text weight="semibold">{getReferentName(line)}</Text>
+          <ReferentName line={line} />
           <Text size="small" color="darkGray">
             {getGroupLabel(line.group)}
           </Text>
         </StyledReferentName>
-        <ZoneReferentStatusBadge status={line.status} />
       </StyledLineCardRow>
       <StyledLineCardEmail>
         <LucidIcon name="Mail" size={16} color={COLORS.darkGray} />
         <StyledEmail>
-          <Text>{line.contactEmail}</Text>
+          <Text>{line.contactEmail ?? '—'}</Text>
         </StyledEmail>
       </StyledLineCardEmail>
       <StyledLineCardFooter>
