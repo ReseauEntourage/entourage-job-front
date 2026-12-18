@@ -3,7 +3,6 @@ import {
   ZoneReferentAccountError,
   ZoneReferentGroup,
   ZoneReferentLine,
-  ZoneReferentLineStatus,
 } from '@/src/api/types';
 import { ADMIN_ZONES, AdminZone } from '@/src/constants/departements';
 
@@ -66,18 +65,22 @@ export const getLineMembersLabel = ({ zone, group }: ZoneReferentLine) =>
     ? `les ${GROUP_MEMBERS_LABELS[group]} (National)`
     : `les ${GROUP_MEMBERS_LABELS[group]} de ${getZoneLabel(zone)}`;
 
+/** Label of a line never saved. */
+export const MISSING_LINE_LABEL = 'Non renseignée';
+
+/** Name of the referent, empty for a line never saved. */
 export const getReferentName = ({ referent }: ZoneReferentLine) =>
-  [referent.firstName, referent.lastName].filter(Boolean).join(' ');
+  referent
+    ? [referent.firstName, referent.lastName].filter(Boolean).join(' ')
+    : '';
 
-export const ORIGINAL_CONFIGURATION_LABEL = 'Configuration d’origine';
-
-/** « Pauline · 02/12/2026 », or the original configuration label. */
+/** « Pauline · 02/12/2026 », or a dash for a line never saved. */
 export const formatLastUpdate = ({
   updatedBy,
   updatedAt,
 }: ZoneReferentLine) => {
   if (!updatedAt) {
-    return ORIGINAL_CONFIGURATION_LABEL;
+    return '—';
   }
   const date = new Date(updatedAt).toLocaleDateString('fr-FR', {
     day: '2-digit',
@@ -85,18 +88,6 @@ export const formatLastUpdate = ({
     year: 'numeric',
   });
   return updatedBy ? `${updatedBy.firstName} · ${date}` : date;
-};
-
-export const countPendingLines = (lines: ZoneReferentLine[]) =>
-  lines.filter(({ status }) => status === 'pending').length;
-
-/** « 2 à confirmer » or « 4 lignes confirmées ». */
-export const formatZoneStatus = (lines: ZoneReferentLine[]) => {
-  const pending = countPendingLines(lines);
-  if (pending === 0) {
-    return `${lines.length} lignes confirmées`;
-  }
-  return `${pending} à confirmer`;
 };
 
 /** The lines of each zone, in the page order. */
@@ -120,7 +111,7 @@ export const getAssignmentsLabel = (
   const zones = [
     ...new Set(
       lines
-        .filter(({ referent }) => referent.userId === userId)
+        .filter(({ referent }) => referent?.userId === userId)
         .map(({ zone }) => getZoneLabel(zone))
     ),
   ];
@@ -131,9 +122,6 @@ export const getAssignmentsLabel = (
   const list = zones.length > 0 ? `${zones.join(', ')} et ${last}` : last;
   return `Admin · référent(e) de ${list}`;
 };
-
-export const isLinePending = (status: ZoneReferentLineStatus) =>
-  status === 'pending';
 
 /** The 409 of an action that would remove a referent account, if it is one. */
 export const getReferentAccountError = (

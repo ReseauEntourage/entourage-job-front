@@ -54,11 +54,10 @@ const buildLine = (
 ): ZoneReferentLine => ({
   zone: 'LILLE',
   group: 'coach',
-  status: 'pending',
   referent: {
     userId: 'user-laure',
     firstName: 'Laure',
-    lastName: null,
+    lastName: 'Dupont',
     img: '',
     hasPicture: false,
   },
@@ -68,9 +67,12 @@ const buildLine = (
   ...props,
 });
 
-const buildAllLines = (status: ZoneReferentLine['status'] = 'pending') =>
+const buildMissingLine = (props: Partial<ZoneReferentLine> = {}) =>
+  buildLine({ referent: null, contactEmail: null, ...props });
+
+const buildAllLines = () =>
   ZONE_REFERENT_ZONES.flatMap((zone) =>
-    ZONE_REFERENT_GROUPS.map((group) => buildLine({ zone, group, status }))
+    ZONE_REFERENT_GROUPS.map((group) => buildLine({ zone, group }))
   );
 
 describe('Zone referents', () => {
@@ -84,37 +86,44 @@ describe('Zone referents', () => {
   });
 
   describe('ZoneReferentsList', () => {
-    it('renders the 28 lines with their badge, the counter and « National »', () => {
-      const lines = buildAllLines();
-      lines[0] = { ...lines[0], status: 'confirmed' };
-      mockUseZoneReferents.mockReturnValue({ data: lines });
+    it('renders the 28 lines without status, banner or counter, and « National »', () => {
+      mockUseZoneReferents.mockReturnValue({ data: buildAllLines() });
 
       renderWithProviders(<ZoneReferentsList />);
 
       expect(screen.getAllByText('Modifier')).toHaveLength(28);
-      expect(screen.getAllByTestId('zone-referent-badge-pending')).toHaveLength(
-        27
-      );
-      expect(
-        screen.getAllByTestId('zone-referent-badge-confirmed')
-      ).toHaveLength(1);
-      expect(screen.getByTestId('zone-referents-banner')).toHaveTextContent(
-        '27 lignes sur 28 à confirmer.'
-      );
+      expect(screen.queryByText(/à confirmer/i)).not.toBeInTheDocument();
+      expect(screen.queryByText('Statut')).not.toBeInTheDocument();
+      expect(screen.queryByTestId('zone-referents-banner')).toBeNull();
+      expect(screen.queryByText(/Non renseignée/)).not.toBeInTheDocument();
       expect(screen.getByText('National')).toBeInTheDocument();
       expect(screen.queryByText('HORS ZONE')).not.toBeInTheDocument();
     });
 
-    it('shows the success banner when every line is confirmed', () => {
+    it('shows « Non renseignée » for a line never saved, still editable', () => {
+      const lines = buildAllLines();
+      lines[0] = buildMissingLine({
+        zone: lines[0].zone,
+        group: lines[0].group,
+      });
+      mockUseZoneReferents.mockReturnValue({ data: lines });
+
+      renderWithProviders(<ZoneReferentsList />);
+
+      expect(screen.getAllByText('Non renseignée')).toHaveLength(1);
+      expect(screen.getAllByText('Modifier')).toHaveLength(28);
+      expect(screen.queryByText(/à confirmer/i)).not.toBeInTheDocument();
+    });
+
+    it('shows « Non renseignée » on the mobile card of a line never saved', () => {
+      mockIsDesktop = false;
       mockUseZoneReferents.mockReturnValue({
-        data: buildAllLines('confirmed'),
+        data: [buildMissingLine({ zone: 'LILLE', group: 'coach' })],
       });
 
       renderWithProviders(<ZoneReferentsList />);
 
-      expect(screen.getByTestId('zone-referents-banner')).toHaveTextContent(
-        'Les 28 lignes sont confirmées.'
-      );
+      expect(screen.getByText('Non renseignée')).toBeInTheDocument();
     });
 
     it('renders a card per line below the desktop breakpoint', () => {
@@ -188,6 +197,24 @@ describe('Zone referents', () => {
       expect(
         screen.getByText(/Choisissez un compte admin/)
       ).toBeInTheDocument();
+    });
+  });
+
+  describe('EditZoneReferentModal (line never saved)', () => {
+    it('opens without referent nor email, and refuses a save without referent', async () => {
+      renderWithProviders(
+        <EditZoneReferentModal line={buildMissingLine()} lines={[]} />
+      );
+
+      expect(screen.getByTestId('zone-referent-contact-email')).toHaveValue('');
+      expect(screen.queryByText(/configuration d/i)).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByTestId('zone-referent-save'));
+
+      expect(
+        await screen.findByText(/Choisissez un compte admin/)
+      ).toBeInTheDocument();
+      expect(mockUpdate).not.toHaveBeenCalled();
     });
   });
 
@@ -271,6 +298,12 @@ describe('Zone referents', () => {
   });
 
   describe('ZoneReferentAvatar', () => {
+    it('shows a placeholder for a line never saved', () => {
+      renderWithProviders(<ZoneReferentAvatar line={buildMissingLine()} />);
+
+      expect(screen.getByText('?')).toBeInTheDocument();
+    });
+
     it('shows the initials of the first and last names', () => {
       renderWithProviders(
         <ZoneReferentAvatar
@@ -292,7 +325,7 @@ describe('Zone referents', () => {
 
   describe('utils', () => {
     it('formats the last update and the assignments', () => {
-      expect(formatLastUpdate(buildLine())).toBe('Configuration d’origine');
+      expect(formatLastUpdate(buildMissingLine())).toBe('—');
       expect(
         formatLastUpdate(
           buildLine({
@@ -305,6 +338,7 @@ describe('Zone referents', () => {
         getAssignmentsLabel('user-laure', [
           buildLine(),
           buildLine({ zone: 'RENNES' }),
+          buildMissingLine({ zone: 'LYON' }),
         ])
       ).toBe('Admin · référent(e) de Lille et Rennes');
     });
