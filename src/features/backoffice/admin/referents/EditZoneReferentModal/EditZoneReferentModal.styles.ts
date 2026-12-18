@@ -13,12 +13,6 @@ export const StyledField = styled.div`
   gap: 8px;
 `;
 
-export const StyledPendingStatus = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-`;
-
 export const StyledAdminOption = styled.div`
   display: flex;
   align-items: center;

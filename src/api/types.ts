@@ -440,21 +440,19 @@ export type StaffContact = {
 
 export type ZoneReferentGroup = 'candidate' | 'coach' | 'referer' | 'company';
 
-export type ZoneReferentLineStatus = 'confirmed' | 'pending';
-
 /** A line of the « Référents » back office page: one zone and one profile. */
 export type ZoneReferentLine = {
   zone: AdminZone;
   group: ZoneReferentGroup;
-  status: ZoneReferentLineStatus;
+  // `null` for a line never saved (« Non renseignée »)
   referent: {
-    userId: string | null;
+    userId: string;
     firstName: string;
-    lastName: string | null;
+    lastName: string;
     img: string;
     hasPicture: boolean;
-  };
-  contactEmail: string;
+  } | null;
+  contactEmail: string | null;
   updatedBy: { firstName: string; lastName: string } | null;
   updatedAt: string | null;
 };
