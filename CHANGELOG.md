@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.33.0](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.32.0...v2.33.0) (2026-12-17)
+
+
+### Features
+
+* **backoffice:** manage zone referents from the admin back office ([c1f1ff5](https://github.com/ReseauEntourage/entourage-job-front/commit/c1f1ff52a00fd645014c982732b7016b29542f17))
+
+
+### Bug Fixes
+
+* **backoffice:** address the review of the zone referents page ([baa43b9](https://github.com/ReseauEntourage/entourage-job-front/commit/baa43b9163fbfbbb440c8dc29a8b0ef61d486f60))
+* **select-async:** tolerate a missing state in noOptionsMessage ([ee67396](https://github.com/ReseauEntourage/entourage-job-front/commit/ee67396d8c4772ced418433e3c57a224da2bd926))
+* **zone-referents:** map a refused save on the back error code ([fba2566](https://github.com/ReseauEntourage/entourage-job-front/commit/fba2566e587b4294c562a8fc06491a4507b1b1e1))
+
 ## [2.32.0](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.31.0...v2.32.0) (2026-12-09)
 
 
