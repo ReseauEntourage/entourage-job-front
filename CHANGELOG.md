@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.34.0](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.33.0...v2.34.0) (2026-12-18)
+
+
+### Features
+
+* **referents:** show a line never saved as "Non renseignée" ([771bb45](https://github.com/ReseauEntourage/entourage-job-front/commit/771bb4584d97442c0415c1285b04068070908ae1))
+
 ## [2.33.0](https://github.com/ReseauEntourage/entourage-job-front/compare/v2.32.0...v2.33.0) (2026-12-17)
 
 
