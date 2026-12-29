@@ -46,12 +46,15 @@ export const ModalEditUserInformation = ({
       newEmail1: string,
       setError: (msg: string) => void
     ): boolean => {
-      if (oldEmail || newEmail0 || newEmail1) {
-        if (user.email !== oldEmail.toLowerCase()) {
+      const previousEmail = oldEmail ?? '';
+      const nextEmail = newEmail0 ?? '';
+      const confirmEmail = newEmail1 ?? '';
+      if (previousEmail || nextEmail || confirmEmail) {
+        if (user.email !== previousEmail.toLowerCase()) {
           setError("L'ancienne adresse email n'est pas valide");
           return false;
         }
-        if (newEmail0.length === 0 || newEmail0 !== newEmail1) {
+        if (nextEmail.length === 0 || nextEmail !== confirmEmail) {
           setError('Les deux adresses email ne sont pas indentiques');
           return false;
         }
