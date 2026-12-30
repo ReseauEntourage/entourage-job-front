@@ -274,7 +274,7 @@ importers:
         version: 0.17.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-tooltip:
         specifier: ^6.0.0
-        version: 6.0.13(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 6.0.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-transition-group:
         specifier: ^4.4.5
         version: 4.4.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -5289,8 +5289,8 @@ packages:
       react: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react-dom: ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  react-tooltip@6.0.13:
-    resolution: {integrity: sha512-s3ysSiI8X2ulPQdEWkGSdW3k9fQJa01oH9p33yFHXjzmksEoTiOPaquIkRgrfAQp7c3PweUFlKcFPi32QwB6HA==}
+  react-tooltip@6.0.16:
+    resolution: {integrity: sha512-GgfuI+wvZthQBt56mdZxzmm/x6pI13MUcaZ3ez1ytvr2sXw8jgwkmJ8x7qbz8SCAHCktjaI5KDGDdmwae6B2Bw==}
     peerDependencies:
       react: '>=16.14.0'
       react-dom: '>=16.14.0'
@@ -11387,7 +11387,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  react-tooltip@6.0.13(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-tooltip@6.0.16(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@floating-ui/dom': 1.8.0
       clsx: 2.1.1
